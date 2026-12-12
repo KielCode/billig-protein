@@ -1,26 +1,26 @@
 {
-  "tidspunkt": "2026-12-11T20:48:41+00:00",
+  "tidspunkt": "2026-12-12T19:36:25+00:00",
   "kilder": {
     "rema": {
       "ok": true,
-      "antal": 2569,
-      "sekunder": 20
+      "antal": 2638,
+      "sekunder": 17
     },
     "etilbudsavis": {
       "ok": true,
-      "antal": 481,
-      "sekunder": 27
+      "antal": 451,
+      "sekunder": 23
     }
   },
   "side": {
-    "ind": 2784,
+    "ind": 2823,
     "udloebet": 0,
     "ikke_butik": 0,
-    "udelukket": 1065,
-    "lavt_protein": 463,
+    "udelukket": 1120,
+    "lavt_protein": 473,
     "datafejl": 0,
-    "dubletter": 26,
-    "ud": 1230,
+    "dubletter": 22,
+    "ud": 1208,
     "butikker": [
       "Bilka",
       "Brugsen",
