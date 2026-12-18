@@ -1,26 +1,26 @@
 {
-  "tidspunkt": "2026-12-17T10:56:34+00:00",
+  "tidspunkt": "2026-12-18T10:30:49+00:00",
   "kilder": {
     "rema": {
       "ok": true,
-      "antal": 2520,
-      "sekunder": 17
+      "antal": 2512,
+      "sekunder": 20
     },
     "etilbudsavis": {
       "ok": true,
-      "antal": 541,
-      "sekunder": 29
+      "antal": 410,
+      "sekunder": 27
     }
   },
   "side": {
-    "ind": 2808,
+    "ind": 2668,
     "udloebet": 0,
     "ikke_butik": 0,
-    "udelukket": 1066,
-    "lavt_protein": 444,
+    "udelukket": 1062,
+    "lavt_protein": 443,
     "datafejl": 0,
-    "dubletter": 50,
-    "ud": 1248,
+    "dubletter": 25,
+    "ud": 1138,
     "butikker": [
       "ABC Lavpris",
       "Bilka",
