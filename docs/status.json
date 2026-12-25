@@ -1,5 +1,5 @@
 {
-  "tidspunkt": "2026-12-24T11:26:43+00:00",
+  "tidspunkt": "2026-12-25T11:29:37+00:00",
   "kilder": {
     "rema": {
       "ok": true,
@@ -8,24 +8,24 @@
     },
     "etilbudsavis": {
       "ok": true,
-      "antal": 501,
-      "sekunder": 26
+      "antal": 422,
+      "sekunder": 27
     }
   },
   "side": {
-    "ind": 2674,
+    "ind": 2595,
     "udloebet": 0,
     "ikke_butik": 0,
-    "udelukket": 1008,
+    "udelukket": 1007,
     "lavt_protein": 418,
     "datafejl": 0,
-    "dubletter": 35,
-    "ud": 1213,
+    "dubletter": 17,
+    "ud": 1153,
     "butikker": [
       "Bilka",
+      "Brugsen",
       "Coop 365",
       "Kvickly",
-      "LET-KØB",
       "Lidl",
       "Løvbjerg",
       "MENY",
