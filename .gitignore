@@ -10,3 +10,7 @@ web/index.html
 __pycache__/
 *.py[cod]
 venv/
+
+# Lokale noter til Claude
+CLAUDE.md
+CLAUDE.local.md
