@@ -13,7 +13,10 @@ Brug:
 from __future__ import annotations
 
 import argparse
+import base64
+import hashlib
 import json
+import re
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -69,6 +72,24 @@ REFERENCE = [
 ]
 
 
+def csp(skabelon: str) -> str:
+    """
+    Content-Security-Policy: kun sidens eget script (genkendt på sin hash) må køre.
+    Scriptet må derfor ikke bruge inline-handlers som onclick="…" eller onerror="…".
+    """
+    scripts = re.findall(r"<script>(.*?)</script>", skabelon, re.DOTALL)
+    assert len(scripts) == 1, "Skabelonen skal indeholde præcis ét <script>"
+    sha = base64.b64encode(hashlib.sha256(scripts[0].encode("utf-8")).digest()).decode()
+    return "; ".join([
+        "default-src 'none'",
+        f"script-src 'sha256-{sha}'",
+        "style-src 'unsafe-inline'",
+        "img-src https: data:",
+        "base-uri 'none'",
+        "form-action 'none'",
+    ])
+
+
 def byg(input_file: Path = INPUT_FILE, out: Path = STANDARD_OUT, meta_ekstra: dict | None = None) -> dict:
     """Bygger siden og returnerer statistik."""
     with open(input_file, encoding="utf-8") as f:
@@ -92,12 +113,14 @@ def byg(input_file: Path = INPUT_FILE, out: Path = STANDARD_OUT, meta_ekstra: di
             for gruppe, rækker in REFERENCE
         ],
     }
-    # "</" escapes, så JSON aldrig kan lukke <script>-tagget
-    data_json = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    # "<" escapes, så et varenavn med fx "</script>" eller "<!--<script" aldrig kan ødelægge siden
+    data_json = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
 
     skabelon = TEMPLATE_FILE.read_text(encoding="utf-8")
     assert skabelon.count("__DATA__") == 1, "Skabelonen skal indeholde __DATA__ præcis én gang"
-    html = skabelon.replace("__DATA__", data_json)
+    assert skabelon.count("__CSP__") == 1, "Skabelonen skal indeholde __CSP__ præcis én gang"
+    # Data indsættes til sidst, så varenavne ikke kan ramme de andre pladsholdere
+    html = skabelon.replace("__CSP__", csp(skabelon)).replace("__DATA__", data_json)
 
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(html, encoding="utf-8")

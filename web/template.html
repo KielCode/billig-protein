@@ -2,6 +2,7 @@
 <html lang="da">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="__CSP__">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Billig Protein — hvor får du mest protein for pengene?</title>
 <meta name="description" content="Dagligt opdateret sammenligning af protein i Rema 1000, Netto, Lidl, føtex, Bilka og flere. Se hvad 100 g protein koster — justeret for proteinkvalitet.">
@@ -451,7 +452,7 @@ footer .links{display:flex;flex-wrap:wrap;gap:16px;margin-top:12px}
   function rowHtml(p, i) {
     var best = i === 0 && state.sort === "eff" ? '<span class="tag best">Billigst</span>' : "";
     var thumb = p.img
-      ? '<div class="thumb" data-emo="' + ikon(p) + '"><img src="' + esc(p.img) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add(\'noimg\');this.remove()"></div>'
+      ? '<div class="thumb" data-emo="' + ikon(p) + '"><img src="' + esc(p.img) + '" alt="" loading="lazy" referrerpolicy="no-referrer"></div>'
       : '<div class="thumb noimg" data-emo="' + ikon(p) + '"></div>';
     return '<article class="row" tabindex="0" data-id="' + esc(p.id) + '">' +
       '<div class="rank">' + (i + 1) + "</div>" + thumb +
@@ -532,7 +533,7 @@ footer .links{display:flex;flex-wrap:wrap;gap:16px;margin-top:12px}
     if (p.est) noter += '<div class="note est">~ <strong>Estimeret næringsindhold.</strong> Tilbudsaviser oplyser ikke næringsindhold, så tallene er gennemsnit for varetypen. Tjek altid emballagen — især for mærkevarer og varianter med smag.' + (p.eller ? "<br>Del af tilbuddet «" + esc(p.eller) + "»." : "") + "</div>";
 
     var img = p.img
-      ? '<div class="s-img"><img src="' + esc(p.img) + '" alt="" referrerpolicy="no-referrer" onerror="this.parentNode.textContent=\'' + ikon(p) + '\'"></div>'
+      ? '<div class="s-img" data-emo="' + ikon(p) + '"><img src="' + esc(p.img) + '" alt="" referrerpolicy="no-referrer"></div>'
       : '<div class="s-img" aria-hidden="true">' + ikon(p) + "</div>";
     var tilbud = p.slut ? '<div class="meta">' + tilbudTag(p) + (p.start ? "<span>" + dato(p.start) + " – " + dato(p.slut) + "</span>" : "") + "</div>" : "";
     var andel = p.andel != null ? tal(p.andel, 0) + " %" + (p.andel >= 20 ? '<span class="eu">Højt protein</span>' : "") : "–";
@@ -590,6 +591,16 @@ footer .links{display:flex;flex-wrap:wrap;gap:16px;margin-top:12px}
 
   // ── Hændelser ───────────────────────────────────────────────────────────────────
   function nulstil() { state.kat = "alle"; state.q = ""; state.butikker = []; state.tilbud = false; state.forarb = false; state.vis = 50; $("sog").value = ""; render(); }
+
+  // Billeder der ikke kan hentes, erstattes af varens ikon ("error" bobler ikke, derfor capture)
+  document.addEventListener("error", function (e) {
+    var img = e.target;
+    var boks = img.tagName === "IMG" && img.closest("[data-emo]");
+    if (!boks) return;
+    img.remove();
+    if (boks.classList.contains("thumb")) boks.classList.add("noimg");
+    else boks.textContent = boks.dataset.emo;
+  }, true);
 
   document.addEventListener("click", function (e) {
     var t = e.target;
