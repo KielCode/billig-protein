@@ -179,6 +179,30 @@ NAERING_LOOKUP: list[tuple[str, dict]] = [
     ("pizzatopping",    {"protein": 22.0, "fedt": 21.0, "kulhydrat": 1.5, "kcal": 285}),
     ("mozzarella",      {"protein": 18.0, "fedt": 17.0, "kulhydrat": 0.7, "kcal": 280}),
     ("ost",             {"protein": 25.0, "fedt": 30.0, "kulhydrat": 0.5, "kcal": 370}),
+    ("danbo",           {"protein": 25.0, "fedt": 30.0, "kulhydrat": 0.5, "kcal": 370}),
+    ("havarti",         {"protein": 25.0, "fedt": 30.0, "kulhydrat": 0.5, "kcal": 370}),
+    ("cheddar",         {"protein": 25.0, "fedt": 30.0, "kulhydrat": 0.5, "kcal": 370}),
+    ("emmentaler",      {"protein": 25.0, "fedt": 30.0, "kulhydrat": 0.5, "kcal": 370}),
+    ("tunfilet",         {"protein": 25.0, "fedt":  1.0, "kulhydrat": 0.0, "kcal": 116}),
+    ("tunsteak",         {"protein": 25.0, "fedt":  1.0, "kulhydrat": 0.0, "kcal": 116}),
+    ("tunloin",          {"protein": 25.0, "fedt":  1.0, "kulhydrat": 0.0, "kcal": 116}),
+    ("mørbrad af gris",  {"protein": 22.0, "fedt":  3.5, "kulhydrat": 0.0, "kcal": 120}),
+    ("mørbrad af dansk gris", {"protein": 22.0, "fedt":  3.5, "kulhydrat": 0.0, "kcal": 120}),
+    ("grisemørbrad",     {"protein": 22.0, "fedt":  3.5, "kulhydrat": 0.0, "kcal": 120}),
+    ("grisekød",         {"protein": 20.0, "fedt": 12.0, "kulhydrat": 0.0, "kcal": 195}),
+    ("grise- og",        {"protein": 20.0, "fedt": 12.0, "kulhydrat": 0.0, "kcal": 195}),
+    ("grise/",           {"protein": 20.0, "fedt": 12.0, "kulhydrat": 0.0, "kcal": 195}),
+    ("dansk gris",       {"protein": 20.0, "fedt": 12.0, "kulhydrat": 0.0, "kcal": 195}),
+    ("rib-eye",          {"protein": 22.0, "fedt": 15.0, "kulhydrat": 0.0, "kcal": 230}),
+    ("oksemørbrad",      {"protein": 21.0, "fedt":  6.0, "kulhydrat": 0.0, "kcal": 145}),
+    ("tournedos",        {"protein": 21.0, "fedt":  6.0, "kulhydrat": 0.0, "kcal": 145}),
+    ("striploin",        {"protein": 21.0, "fedt":  6.0, "kulhydrat": 0.0, "kcal": 145}),
+    ("culotte",          {"protein": 21.0, "fedt":  6.0, "kulhydrat": 0.0, "kcal": 145}),
+    ("tykstegs",         {"protein": 21.0, "fedt":  6.0, "kulhydrat": 0.0, "kcal": 145}),
+    ("roastbeef",        {"protein": 21.0, "fedt":  6.0, "kulhydrat": 0.0, "kcal": 145}),
+    ("gambas",          {"protein": 18.0, "fedt":  1.0, "kulhydrat": 0.0, "kcal":  85}),
+    ("entrecoté",       {"protein": 22.0, "fedt": 15.0, "kulhydrat": 0.0, "kcal": 230}),
+    ("oksefilet",       {"protein": 21.0, "fedt":  6.0, "kulhydrat": 0.0, "kcal": 145}),
     ("edamame",         {"protein": 11.0, "fedt":  5.0, "kulhydrat": 8.0, "kcal": 121}),
     ("tempeh",          {"protein": 19.0, "fedt": 11.0, "kulhydrat": 9.0, "kcal": 193}),
     ("tofu",            {"protein": 12.0, "fedt":  7.0, "kulhydrat": 2.0, "kcal": 120}),
@@ -197,6 +221,47 @@ BRAND_OVERRIDES: list[tuple[str, dict]] = [
     # Tilføj fremtidige her:
     # ("brand produkt", {"protein": X, "fedt": X, "kulhydrat": X, "kcal": X}),
 ]
+
+
+# Sammensatte varer, hvor et estimat ud fra ét ord i navnet bliver forkert
+# (fx hummersuppe ≠ rejer, mini blinis ≠ rejer, torskelever ≠ torsk).
+UKENDT_SAMMENSAETNING = re.compile(
+    r"suppe|bouillabaisse|kiks|rejeost|skinkeost|tapas|marked\b|blinis|\bpizza\b|burger ?boost|boost sliders|torskelever|rogn|lever")
+
+# Ord der ender på "ost" uden at være ost
+IKKE_OST = {"boost", "toast", "frost", "kost", "post", "most", "rost", "host"}
+AEG_SAMMENSAT = {"skrabeæg", "frilandsæg", "buræg", "hønseæg", "helæg", "økoæg", "hverdagsæg"}
+
+# Korte udelukkelsesord skal stå alene ("vin" må ikke fjerne svinekød, "te" ikke koteletter)
+HELE_ORD = {"mel", "øl", "vin", "te", "is "}
+
+# Smagsvarianter der må arve varetypen fra første del af et "A eller B"-tilbud
+VARIANT_ORD = {"vanilje", "naturel", "natural", "jordbær", "hindbær", "mango", "blåbær"}
+
+
+def rens_navn(tekst: str) -> str:
+    """Fjerner ord der narrer matchingen: "uden æg" og "bøffel" (≠ bøf)."""
+    return re.sub(r"\buden\s+\w+|bøffel", " ", tekst.lower())
+
+
+def har_noegleord(keyword: str, tekst: str) -> bool:
+    ordliste = re.findall(r"\w+", tekst)
+    if keyword == "ost":
+        return any(o.startswith("ost") or (o.endswith("ost") and o not in IKKE_OST) for o in ordliste)
+    if keyword == "æg":   # "pålæg" indeholder også "æg"
+        return any(o == "æg" or o in AEG_SAMMENSAT or o.startswith(("æggehvide", "æggeblomme"))
+                   for o in ordliste)
+    if keyword == "tun":
+        return any(o == "tun" or o.startswith("tunfisk") for o in ordliste)
+    return keyword in tekst
+
+
+def er_udelukket_navn(navn: str) -> bool:
+    n = navn.lower()
+    if UKENDT_SAMMENSAETNING.search(n):
+        return True
+    return any(re.search(rf"\b{u.strip()}\b", n) if u in HELE_ORD else u in n
+               for u in UDELUK_KEYWORDS)
 
 
 def brand_override(tekst: str) -> dict | None:
@@ -317,6 +382,41 @@ KATEGORI_MAP: dict[str, tuple[str, str]] = {
     "tofu":           ("Vegetar & Vegansk", "Planteprotein"),
     "linser":         ("Kolonial", "Bælgfrugter"),
     "kikærter":       ("Kolonial", "Bælgfrugter"),
+    "rib-eye": ("Kød & Fjerkræ", "Oksekød"),
+    "entrecoté": ("Kød & Fjerkræ", "Oksekød"),
+    "oksefilet": ("Kød & Fjerkræ", "Oksekød"),
+    "oksemørbrad": ("Kød & Fjerkræ", "Oksekød"),
+    "tournedos": ("Kød & Fjerkræ", "Oksekød"),
+    "striploin": ("Kød & Fjerkræ", "Oksekød"),
+    "culotte": ("Kød & Fjerkræ", "Oksekød"),
+    "tykstegs": ("Kød & Fjerkræ", "Oksekød"),
+    "roastbeef": ("Kød & Fjerkræ", "Oksekød"),
+    "mørbrad af gris": ("Kød & Fjerkræ", "Svinekød"),
+    "mørbrad af dansk gris": ("Kød & Fjerkræ", "Svinekød"),
+    "grisemørbrad": ("Kød & Fjerkræ", "Svinekød"),
+    "grisekød": ("Kød & Fjerkræ", "Svinekød"),
+    "grise- og": ("Kød & Fjerkræ", "Svinekød"),
+    "grise/": ("Kød & Fjerkræ", "Svinekød"),
+    "dansk gris": ("Kød & Fjerkræ", "Svinekød"),
+    "tunfilet": ("Fisk & Skaldyr", "Fisk"),
+    "tunsteak": ("Fisk & Skaldyr", "Fisk"),
+    "tunloin": ("Fisk & Skaldyr", "Fisk"),
+    "gambas": ("Fisk & Skaldyr", "Skaldyr"),
+    "danbo": ("Mejeri", "Ost & Quark"),
+    "havarti": ("Mejeri", "Ost & Quark"),
+    "cheddar": ("Mejeri", "Ost & Quark"),
+    "emmentaler": ("Mejeri", "Ost & Quark"),
+    "chicken": ("Kød & Fjerkræ", "Fjerkræ"),
+    "chicken breast": ("Kød & Fjerkræ", "Fjerkræ"),
+    "chicken fillet": ("Kød & Fjerkræ", "Fjerkræ"),
+    "chicken thigh": ("Kød & Fjerkræ", "Fjerkræ"),
+    "chicken wings": ("Kød & Fjerkræ", "Fjerkræ"),
+    "turkey": ("Kød & Fjerkræ", "Fjerkræ"),
+    "beef": ("Kød & Fjerkræ", "Oksekød"),
+    "pork": ("Kød & Fjerkræ", "Svinekød"),
+    "salmon": ("Fisk & Skaldyr", "Fisk"),
+    "tuna": ("Fisk & Skaldyr", "Fisk"),
+    "shrimp": ("Fisk & Skaldyr", "Skaldyr"),
     "protein":        ("Sport & Sundhed", "Proteinprodukter"),
 }
 
@@ -332,9 +432,9 @@ def slå_naering_op(tekst: str) -> tuple[dict | None, str | None]:
     if override is not None:
         return override, "brand-override"
     # 2. Kategori-estimater
-    tekst_l = tekst.lower()
+    tekst_l = rens_navn(tekst)
     for keyword, naering in NAERING_LOOKUP:
-        if keyword in tekst_l:
+        if har_noegleord(keyword, tekst_l):
             return naering, keyword
     return None, None
 
@@ -480,11 +580,9 @@ def parse_tilbud(offer: dict, matched_query: str) -> dict | None:
     if butik_navn in EKSKLUDER_BUTIKKER or not er_dagligvarebutik(butik_navn):
         return None
 
-    # Udelukkelsesfilter — spring over hvis produktnavn matcher et non-protein keyword
-    heading_l = heading.lower()
-    for udeluk in UDELUK_KEYWORDS:
-        if udeluk in heading_l:
-            return None
+    # Udelukkelsesfilter — non-protein og sammensatte varer
+    if er_udelukket_navn(heading):
+        return None
 
     # Vægt — krævet for at beregne pris/g protein
     fuld_tekst = f"{heading} {description}"
@@ -495,10 +593,8 @@ def parse_tilbud(offer: dict, matched_query: str) -> dict | None:
         return None  # ingen vægt → kan ikke beregne pris/g → spring over
 
     # Næringsestimat
-    naering, matched_kw = slå_naering_op(fuld_tekst)
-    if naering is None:
-        # Fallback: brug søgeordet der fandt produktet
-        naering, matched_kw = slå_naering_op(matched_query)
+    # Kun overskriften: beskrivelsen nævner ofte andre varer end den, der sælges
+    naering, matched_kw = slå_naering_op(heading)
     if naering is None:
         return None  # kan ikke estimere protein → spring over
 
@@ -571,12 +667,6 @@ def parse_eller_tilbud(offer: dict, matched_query: str) -> list[dict]:
     if not heading or price is None or butik_navn in EKSKLUDER_BUTIKKER or not er_dagligvarebutik(butik_navn):
         return []
 
-    # Udeluk non-protein keywords
-    heading_l = heading.lower()
-    for udeluk in UDELUK_KEYWORDS:
-        if udeluk in heading_l:
-            return []
-
     # Minimum-vægt fra interval
     fuld_tekst = f"{heading} {desc}"
     min_g, max_g = ekstraher_vaegt_interval(fuld_tekst)
@@ -603,26 +693,29 @@ def parse_eller_tilbud(offer: dict, matched_query: str) -> list[dict]:
         if dele[i].endswith("-"):
             naeste = dele[i + 1].split()[-1].lower()
             suffiks = next((sf for sf in SUFFIKSER if naeste.endswith(sf)), "")
-            dele[i] = dele[i][:-1] + suffiks
+            dele[i] = dele[i][:-1] + suffiks if suffiks else ""   # "kold-" alene er ikke en vare
 
     set_navne: set[str] = set()
     for idx, del_navn in enumerate(dele):
+        if not del_navn:
+            continue
         # "-spyd" efter "Kyllingelår" → "Kyllingespyd"
         if del_navn.startswith("-"):
-            rod = foerste_del.split()[0].lower() if foerste_del else ""
-            stamme = next((st for st in STAMMER if rod.startswith(st)), rod)
+            stamme = next((st for o in foerste_del.lower().split() for st in STAMMER if o.startswith(st)), None)
+            if not stamme:
+                continue
             del_navn = (stamme + del_navn[1:]).strip()
-        # Variant uden fødevareord (fx "vanilje") → tilføj kontekst fra første del
-        elif idx > 0 and slå_naering_op(del_navn)[0] is None:
+        # Ren smagsvariant (fx "vanilje") → tilføj kontekst fra første del
+        elif idx > 0 and set(del_navn.lower().split()) <= VARIANT_ORD:
             del_navn = f"{kontekst_prefix} {del_navn}"
+        if er_udelukket_navn(del_navn):
+            continue
         if del_navn.lower() in set_navne:
             continue
         set_navne.add(del_navn.lower())
 
-        # Næringsdata: søg i del-produktets navn, derefter fallback til matched_query
+        # Næringsdata kun ud fra del-produktets eget navn
         naering, matched_kw = slå_naering_op(del_navn)
-        if naering is None:
-            naering, matched_kw = slå_naering_op(matched_query)
         if naering is None:
             continue
 

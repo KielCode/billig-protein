@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="__CSP__">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Billig Protein — hvor får du mest protein for pengene?</title>
-<meta name="description" content="Dagligt opdateret sammenligning af protein i Rema 1000, Netto, Lidl, føtex, Bilka og flere. Se hvad 100 g protein koster — justeret for proteinkvalitet.">
+<meta name="description" content="Dagligt opdateret sammenligning af proteinpriser: Rema 1000s sortiment og ugens tilbud fra Netto, Lidl, føtex, Bilka og flere. Se hvad 100 g protein koster — justeret for proteinkvalitet.">
 <meta property="og:title" content="Billig Protein">
 <meta property="og:description" content="Hvor får du mest protein for pengene i danske supermarkeder? Opdateres hver morgen.">
 <meta property="og:type" content="website">
@@ -223,6 +223,7 @@ footer .links{display:flex;flex-wrap:wrap;gap:16px;margin-top:12px}
   <section class="hero">
     <h1>Hvor får du mest protein for pengene?</h1>
     <p>Vi sammenligner <strong id="h-antal">–</strong> proteinrige varer fra <strong id="h-butikker">–</strong> butikker og regner ud, hvad 100 g protein koster — justeret for hvor godt kroppen kan udnytte det. <button class="link" data-modal="metode">Sådan regner vi</button></p>
+    <p><small>Fra Rema 1000 er hele webshoppens sortiment med. Fra de øvrige butikker kun ugens tilbud, og deres næringstal er estimater (~). Listen viser derfor ikke, hvilken butik der generelt er billigst.</small></p>
   </section>
 
   <nav class="cats" id="cats" aria-label="Kategorier"></nav>
@@ -289,7 +290,7 @@ footer .links{display:flex;flex-wrap:wrap;gap:16px;margin-top:12px}
   <h3>Regnestykket</h3>
   <ol>
     <li><strong>Protein i pakken</strong> = vægt × protein pr. 100 g. For varer med knogler (hel kylling, lår, vinger, spareribs) trækker vi knoglerne fra — typisk 25–40 % af vægten.</li>
-    <li><strong>Proteinkvalitet (PDCAAS)</strong> — en score fra 0 til 1, der angiver hvor godt kroppen kan udnytte proteinet. Æg, mælk og skyr har 1,00, kød ca. 0,9, bælgfrugter 0,5–0,7. Forarbejdede varer (nuggets, frikadeller, panerede varer) nedjusteres, fordi en del af indholdet er fyld.</li>
+    <li><strong>Proteinkvalitet (PDCAAS)</strong> — en score fra 0 til 1, der angiver hvor godt kroppen kan udnytte proteinet. Æg, mælk og skyr har 1,00, kød ca. 0,9, bælgfrugter 0,5–0,7. Forarbejdede varer (nuggets, frikadeller, panerede varer) nedjusteres, fordi en del af indholdet er fyld. Scorerne er omtrentlige, og nedjusteringen er vores eget skøn.</li>
     <li><strong>Pris ÷ udnytteligt protein × 100</strong> = kr pr. 100 g protein.</li>
   </ol>
   <div class="levels">
@@ -298,11 +299,11 @@ footer .links{display:flex;flex-wrap:wrap;gap:16px;margin-top:12px}
     <div><span class="dots q1"><b></b><b></b><b></b></span> Lav kvalitet (under 0,65) — fx linser og korn; kombinér gerne med andre kilder</div>
   </div>
   <h3>Hvilke varer er med?</h3>
-  <p>Kun varer med <strong>højt proteinindhold</strong> efter EU's definition: mindst 20 % af energien skal komme fra protein (forordning 1924/2006). Derfor er fx havregryn, pasta og brød ikke med som standard — de kan vises med knappen under listen.</p>
+  <p>Kun varer med <strong>højt proteinindhold</strong> efter EU's definition: mindst 20 % af energien skal komme fra protein (forordning 1924/2006). For varer markeret med ~ bygger det på vores estimat, ikke på varens deklaration. Derfor er fx havregryn, pasta og brød ikke med som standard — de kan vises med knappen under listen.</p>
   <h3>Hvor kommer data fra?</h3>
   <p><strong>Rema 1000:</strong> priser og næringsindhold fra varedeklarationen i Remas webshop.<br>
   <strong>Øvrige butikker:</strong> ugens tilbud fra eTilbudsavis. Tilbudsaviser oplyser ikke næringsindhold, så det er estimeret ud fra varetypen (markeret med ~). Tjek altid emballagen.</p>
-  <p>Siden opdateres automatisk hver morgen. Udløbne tilbud fjernes.</p>
+  <p>Siden opdateres automatisk hver morgen. Udløbne tilbud fjernes. Nogle tilbudspriser kan kræve medlemskab eller butikkens app — det fremgår ikke af vores data.</p>
   <h3>Uafhængighed</h3>
   <p>Ingen butikker betaler for at blive vist eller rangeret højere. Rækkefølgen er udelukkende beregnet.</p>
 </template>
@@ -312,9 +313,13 @@ footer .links{display:flex;flex-wrap:wrap;gap:16px;margin-top:12px}
   <h3>Priser og tilgængelighed</h3>
   <p>Priser hentes automatisk fra butikkernes webshops og tilbudsaviser og kan afvige fra prisen i din lokale butik. Varer kan være udsolgt. Billig Protein påtager sig intet ansvar for prisforskelle, fejl i tilbud eller manglende tilgængelighed.</p>
   <h3>Næringsindhold</h3>
-  <p>Næringsværdier er vejledende. Estimerede værdier (markeret med ~) er beregnet ud fra varetypen og kan afvige fra det faktiske indhold. Se altid varens emballage. PDCAAS-scorer er omtrentlige værdier baseret på FAO/WHO og videnskabelig litteratur.</p>
+  <p>Næringsværdier er vejledende. Estimerede værdier (markeret med ~) er beregnet ud fra varetypen og kan afvige fra det faktiske indhold. Se altid varens emballage. PDCAAS er en metode fra FAO/WHO; scorerne her er vores egne omtrentlige skøn ud fra typiske værdier i litteraturen.</p>
   <h3>Ikke ernæringsrådgivning</h3>
   <p>Billig Protein er et prissammenligningsværktøj og udgør ikke ernærings- eller sundhedsrådgivning. En varieret kost anbefales. Kontakt en læge eller klinisk diætist ved særlige behov.</p>
+  <h3>Dine oplysninger</h3>
+  <p>Siden sætter ingen cookies og bruger ingen statistikværktøjer. Den hostes på GitHub Pages, og produktbillederne hentes direkte fra Remas og Tjeks servere. De modtager derfor din IP-adresse.</p>
+  <h3>Fejl og indsigelser</h3>
+  <p>Har du fundet en fejl, eller vil du have en vare eller et billede fjernet? Opret en sag på <a href="https://github.com/KielCode/billig-protein/issues" target="_blank" rel="noopener">GitHub</a>.</p>
   <h3>Datakilder og tilknytning</h3>
   <p>Data stammer fra offentligt tilgængelige kilder. Billig Protein er ikke tilknyttet, godkendt af eller forbundet med Rema 1000, eTilbudsavis eller de øvrige nævnte butikker. Varemærker tilhører deres respektive ejere.</p>
 </template>
@@ -536,7 +541,7 @@ footer .links{display:flex;flex-wrap:wrap;gap:16px;margin-top:12px}
       ? '<div class="s-img" data-emo="' + ikon(p) + '"><img src="' + esc(p.img) + '" alt="" referrerpolicy="no-referrer"></div>'
       : '<div class="s-img" aria-hidden="true">' + ikon(p) + "</div>";
     var tilbud = p.slut ? '<div class="meta">' + tilbudTag(p) + (p.start ? "<span>" + dato(p.start) + " – " + dato(p.slut) + "</span>" : "") + "</div>" : "";
-    var andel = p.andel != null ? tal(p.andel, 0) + " %" + (p.andel >= 20 ? '<span class="eu">Højt protein</span>' : "") : "–";
+    var andel = p.andel != null ? tal(p.andel, 0) + " %" + (p.andel >= 20 && !p.est ? '<span class="eu">Højt protein</span>' : "") : "–";
     var g = function (v) { return v == null ? "–" : (p.est ? "~" : "") + tal(v, 1) + " g"; };
 
     $("sheet-body").innerHTML = img +

@@ -100,7 +100,7 @@ NAVNEGRUPPER = [  # rækkefølgen betyder noget: første match vinder
              "havarti", "gouda", "brie", "halloumi", "mascarpone", "ricotta", "riven ost",
              "revet ost"]),
 ]
-IKKE_OST = {"frost", "kost", "most", "post", "rost", "host", "toast", "hytteost"}
+IKKE_OST = {"boost", "frost", "kost", "most", "post", "rost", "host", "toast", "hytteost"}
 UDBENET_ORD = ["udben", "filet", "uden ben", "strimler", "inderfilet"]
 
 # Varer med knogler og deres spiselige andel af vægten (ca.-værdier; første match vinder).
@@ -154,7 +154,7 @@ def _ord(n: str) -> list[str]:
 
 
 def find_kategori(p: dict) -> str:
-    n = f" {(p.get('name') or '').lower()} "
+    n = f" {(p.get('name') or '').lower().replace('bøffel', ' ')} "
     sub = (p.get("subcategory") or "").lower()
     kat = (p.get("category") or "").lower()
     ordliste = _ord(n)

@@ -130,6 +130,14 @@ FORARBEJDNINGS_NØGLEORD = {
 
 # Subkategori → PDCAAS (bruges kun hvis ingen navne-match)
 SUBCATEGORY_PDCAAS: dict[str, float] = {
+    # Underkategorier fra tilbud_scraper
+    "Fjerkræ":                     0.91,
+    "Svinekød":                    0.88,
+    "Fisk":                        0.90,
+    "Skaldyr":                     0.90,
+    "Ost & Quark":                 1.00,
+    "Skyr & Yoghurt":              1.00,
+    "Planteprotein":               0.70,
     "Æg":                          1.00,
     "Syrnede produkter":           1.00,
     "Yoghurt m.v.":                1.00,
@@ -205,7 +213,8 @@ def lookup_pdcaas(name: str, subcategory: str, category: str) -> tuple[float, st
       3. Kategori
       4. Default
     """
-    name_lower = name.lower()
+    # "uden æg" er ikke æg, og "bøffel" er ikke bøf
+    name_lower = re.sub(r"\buden\s+\w+|bøffel", " ", name.lower())
 
     # 1. Navne-match — søg efter alle nøgleord, brug det med højest score
     best_score: float | None = None
