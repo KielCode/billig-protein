@@ -4,206 +4,236 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="__CSP__">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Billig Protein — hvor får du mest protein for pengene?</title>
+<title>Billig Protein: hvor får du mest protein for pengene?</title>
 <meta name="description" content="Dagligt opdateret sammenligning af proteinpriser: Rema 1000s sortiment og ugens tilbud fra Netto, Lidl, føtex, Bilka og flere. Se hvad 100 g protein koster — justeret for proteinkvalitet.">
 <meta property="og:title" content="Billig Protein">
 <meta property="og:description" content="Hvor får du mest protein for pengene i danske supermarkeder? Opdateres hver morgen.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#d62828">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23d62828'/%3E%3Cpath d='M10 22 L21 31 L10 40 M21 31 L32 22 L43 31 L54 22' stroke='white' stroke-width='5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M43 31 V46' stroke='%23b7f0cf' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#f7c4bd">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%23c8141e'/%3E%3Cpath d='M10 22 L21 31 L10 40 M21 31 L32 22 L43 31 L54 22' stroke='white' stroke-width='5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M43 31 V46' stroke='white' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
+/* Udtrykket er lånt fra slagterdisken: slagterpapir, okseblod og hyldeetiketter med hævede ører. */
+@font-face{font-family:Archivo;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(data:font/woff2;base64,__FONT__) format("woff2")}
 :root{
-  --bg:#f5f6f8; --card:#fff; --ink:#151821; --ink2:#3a404d; --muted:#6b7280; --line:#e5e7eb; --line2:#eef0f3;
-  --brand:#d62828; --brand-d:#a91e1e; --brand-bg:#fdecec;
-  --good:#137a3d; --good-bg:#e8f7ee; --mid:#b45309; --mid-bg:#fef5e7; --low:#b42318; --low-bg:#fdeceb;
-  --info:#1d4ed8; --info-bg:#eef4ff; --bone:#166534; --bone-bg:#effaf3;
-  --r:14px; --shadow:0 1px 2px rgba(16,24,40,.05),0 1px 3px rgba(16,24,40,.06);
-  --font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  color-scheme:light;
+  --papir:#f7c4bd; --papir-lys:#fdeeeb; --blod:#5a0c16; --roed:#c8141e;
+  --bg:#fff; --ink:#1d1a1a; --ink2:#454040; --muted:#6d6666; --line:#ddd6d5;
+  --font:Archivo,"Helvetica Neue",Arial,sans-serif;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--font);-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--font);-webkit-font-smoothing:antialiased}
 button{font:inherit;color:inherit;cursor:pointer}
-a{color:var(--info)}
-.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+a{color:var(--blod)}
+:focus-visible{outline:3px solid var(--blod);outline-offset:2px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.ikon{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
 
-/* Header */
-.top{background:var(--card);border-bottom:1px solid var(--line)}
-.top-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;height:60px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:800;font-size:19px;letter-spacing:-.3px}
-.brand svg{width:34px;height:24px;color:var(--brand)}
-.brand b{color:var(--brand)}
-.fresh{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:7px;text-align:right}
-.fresh .dot{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 3px #dcfce7;flex:none}
-.fresh.stale .dot{background:#f59e0b;box-shadow:0 0 0 3px #fef3c7}
+/* Pris som på en hyldeetiket: hele kroner stort, ører hævet */
+.pris{font-stretch:75%;font-weight:800;letter-spacing:-.01em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pris sup{font-size:.52em;line-height:0;vertical-align:.72em;margin-left:.08em}
+
+/* Top */
+.top,.hero-felt{background:var(--papir);color:var(--blod)}
+.top-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--blod);font-weight:800;font-stretch:88%;font-size:21px;letter-spacing:-.01em}
+.brand svg{width:36px;height:25px;color:var(--roed)}
+.fresh{font-size:14px;text-align:right}
+.fresh.stale{font-weight:700}
 
 /* Hero */
-.hero{padding:28px 0 18px}
-.hero h1{font-size:clamp(24px,4vw,34px);line-height:1.15;margin:0 0 10px;letter-spacing:-.6px}
-.hero p{margin:0;color:var(--ink2);max-width:720px;font-size:16px}
-.link{background:none;border:0;padding:0;color:var(--info);text-decoration:underline;text-underline-offset:2px}
+.hero-felt{margin-top:-1px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 372px;gap:56px;align-items:center;padding-top:28px;padding-bottom:44px}
+.hero h1{font-size:clamp(38px,5.6vw,68px);line-height:.96;font-weight:800;font-stretch:72%;letter-spacing:-.01em;word-spacing:.08em;margin:0 0 20px;text-wrap:balance}
+.hero p+p{margin-top:12px}
+.hero small{font-size:14px;line-height:1.45;display:block}
+.hero p{margin:0;max-width:56ch;font-size:17px}
+.link{background:none;border:0;padding:0;color:var(--blod);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.link:hover{text-decoration-thickness:2px}
+
+/* Hyldeetiketten */
+.etiket{display:grid;grid-template-columns:104px minmax(0,1fr);gap:0 16px;width:100%;text-align:left;background:#fff;color:var(--ink);border:0;border-radius:3px;padding:16px 18px 14px;transform:rotate(-1.5deg);transition:transform .15s}
+.etiket:hover{transform:none}
+.etiket[hidden]{display:none}
+.etiket .thumb{width:104px;height:104px;font-size:48px}
+.etiket .over{font-size:14px;color:var(--muted)}
+.etiket .vare{font-weight:700;font-size:19px;line-height:1.2;margin:2px 0 4px;overflow-wrap:anywhere}
+.etiket .hos{display:flex;flex-wrap:wrap;align-items:center;gap:3px 10px;font-size:14px;color:var(--ink2)}
+.etiket .bund{grid-column:1/-1;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;border-top:2px solid var(--ink);margin-top:14px;padding-top:12px}
+.etiket .bund>span:first-child{font-size:14px;line-height:1.3;color:var(--ink2)}
+.etiket .pris{font-size:76px;line-height:.8;color:var(--roed)}
 
 /* Kategorier */
-.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:8px;margin:8px 0 16px}
-.cat{display:grid;grid-template-columns:30px 1fr;grid-template-rows:auto auto;column-gap:8px;align-items:center;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:9px 12px;box-shadow:var(--shadow);transition:border-color .15s,transform .15s}
-.cat .ik{grid-row:span 2}
-.cat .sm{font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cat .sm b{color:var(--good);font-weight:650}
-.cat:hover{border-color:#cbd0d8;transform:translateY(-1px)}
-.cat[aria-pressed="true"]{border-color:var(--brand);background:var(--brand-bg)}
-.cat .ik{font-size:22px;line-height:1;text-align:center}
-.cat .nv{font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cat[disabled]{opacity:.45;cursor:default;transform:none}
+.cats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0 20px;margin:28px 0 14px}
+.cat{display:grid;grid-template-columns:28px minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:10px;align-items:start;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:12px 0 16px}
+.cat .ikon{font-size:26px;color:var(--blod);grid-row:span 2;margin-top:-1px}
+.cat .nv{font-weight:650;font-size:15px;line-height:1.25}
+.cat .sm{font-size:14px;color:var(--muted);line-height:1.35;margin-top:2px}
+.cat:hover:not([disabled]) .nv{text-decoration:underline;text-underline-offset:3px}
+.cat[aria-pressed="true"]{border-top:4px solid var(--roed);padding-top:9px}
+.cat[aria-pressed="true"] .nv{font-weight:800}
+.cat[disabled]{opacity:.45;cursor:default}
 
 /* Værktøjslinje */
-.toolbar{position:sticky;top:0;z-index:20;background:var(--bg);padding:10px 0;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.toolbar{position:sticky;top:0;z-index:20;background:var(--bg);padding:12px 0;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .search{flex:1 1 280px;position:relative}
-.search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--muted)}
-.search input{width:100%;height:44px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);padding:0 14px 0 40px;font:inherit;font-size:16px;color:var(--ink)}
-.search input:focus{outline:none;border-color:var(--ink2)}
+.search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:19px;height:19px;color:var(--ink2)}
+.search input{width:100%;height:46px;border:1px solid var(--ink);border-radius:4px;background:#fff;padding:0 14px 0 42px;font:inherit;font-size:16px;color:var(--ink)}
+.search input::placeholder{color:var(--muted)}
+.search input:focus{outline:3px solid var(--papir);outline-offset:0}
 .tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.chip{height:40px;border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:0 14px;font-size:14px;font-weight:600;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
-.chip:hover{border-color:#cbd0d8}
-.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
-.chip .cnt{background:var(--brand);color:#fff;border-radius:999px;font-size:11px;padding:1px 7px}
-.sort{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--muted)}
-.sort select{height:40px;border:1.5px solid var(--line);border-radius:999px;background:var(--card);padding:0 12px;font:inherit;font-size:14px;font-weight:600;color:var(--ink)}
+.chip,.sort select{height:46px;border:1px solid var(--line);background-color:#fff;border-radius:4px;padding:0 14px;font:inherit;font-size:15px;font-weight:550;color:var(--ink);white-space:nowrap}
+.chip{display:inline-flex;align-items:center;gap:7px}
+.chip:hover,.sort select:hover{border-color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--blod);border-color:var(--blod);color:#fff}
+.chip .cnt{background:var(--blod);color:#fff;border-radius:3px;font-size:13px;padding:0 6px}
+.sort{display:inline-flex;align-items:center;gap:8px;font-size:15px;color:var(--muted)}
 .dd{position:relative}
-.dd-panel{position:absolute;top:46px;left:0;z-index:30;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px rgba(16,24,40,.14);padding:8px;min-width:230px;max-height:360px;overflow:auto;display:none}
+.dd-panel{position:absolute;top:50px;left:0;z-index:30;background:#fff;border:1px solid var(--ink);border-radius:4px;padding:8px;min-width:250px;max-height:380px;overflow:auto;display:none}
 .dd.open .dd-panel{display:block}
-.dd-panel label{display:flex;align-items:center;gap:9px;padding:7px 8px;border-radius:8px;font-size:14px;cursor:pointer}
-.dd-panel label:hover{background:var(--bg)}
-.dd-panel input{width:16px;height:16px;accent-color:var(--brand)}
-.dd-panel .n{margin-left:auto;color:var(--muted);font-size:12px}
-.dd-actions{display:flex;justify-content:space-between;border-top:1px solid var(--line2);margin-top:6px;padding:8px 6px 2px}
+.dd-panel label{display:flex;align-items:center;gap:10px;padding:8px;border-radius:3px;font-size:15px;cursor:pointer}
+.dd-panel label:hover{background:var(--papir-lys)}
+.dd-panel input{width:18px;height:18px;accent-color:var(--blod)}
+.dd-panel .n{margin-left:auto;color:var(--muted);font-size:14px}
+.dd-actions{display:flex;justify-content:space-between;border-top:1px solid var(--line);margin-top:6px;padding:10px 8px 4px}
 
-.info{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;color:var(--muted);margin:4px 2px 8px;min-height:20px}
+.info{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;color:var(--muted);margin:6px 0 10px;min-height:20px}
 
 /* Liste */
-.liste{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden}
-.row,.head{display:grid;grid-template-columns:34px 52px minmax(0,1fr) 84px 100px 70px 132px;align-items:center;gap:12px;padding:12px 16px}
-.head{background:#fafbfc;border-bottom:1px solid var(--line);font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;padding-top:10px;padding-bottom:10px}
+.liste{border-top:2px solid var(--ink)}
+.row,.head{display:grid;grid-template-columns:28px 64px minmax(0,1fr) 92px 108px 74px 132px;align-items:center;gap:14px;padding:12px 0}
+.head{border-bottom:1px solid var(--line);font-size:14px;color:var(--muted);padding:9px 0}
 .head .r{text-align:right}
-.row{border-bottom:1px solid var(--line2);cursor:pointer;transition:background .12s}
-.row:last-child{border-bottom:0}
-.row:hover{background:#fafbfc}
-.row:focus-visible{outline:2px solid var(--info);outline-offset:-2px}
-.rank{font-weight:700;color:var(--muted);font-size:14px;text-align:center}
-.thumb{width:52px;height:52px;border-radius:10px;background:var(--bg);display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:24px}
-.thumb img{width:100%;height:100%;object-fit:cover}
-.thumb.noimg::after{content:attr(data-emo)}
-.navn{font-weight:650;font-size:15px;line-height:1.3;overflow-wrap:anywhere}
-.meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-top:4px;font-size:13px;color:var(--muted)}
-.butik{display:inline-flex;align-items:center;gap:5px;font-weight:600;color:var(--ink2)}
-.butik i{width:9px;height:9px;border-radius:50%;background:var(--c,#6b7280);display:inline-block}
-.tag{display:inline-flex;align-items:center;border-radius:6px;padding:1px 7px;font-size:12px;font-weight:600;line-height:1.5}
-.tag.tilbud{background:var(--brand-bg);color:var(--brand-d)}
-.tag.kommende{background:var(--info-bg);color:var(--info)}
-.tag.est{background:var(--bg);color:var(--muted)}
-.tag.best{background:var(--good);color:#fff}
-.cell{text-align:right;font-size:14px;font-variant-numeric:tabular-nums}
-.cell small{color:var(--muted);font-size:12px}
+.row{border-bottom:1px solid var(--line);cursor:pointer}
+.row:hover .navn{text-decoration:underline;text-underline-offset:3px}
+.row:focus-visible{outline-offset:-3px}
+.rank{color:var(--muted);font-size:15px;font-variant-numeric:tabular-nums}
+.thumb{width:64px;height:64px;border-radius:3px;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:30px;color:var(--blod)}
+.thumb img{width:100%;height:100%;object-fit:contain}
+.thumb.noimg{background:var(--papir-lys)}
+.navn{font-weight:650;font-size:16.5px;line-height:1.25;overflow-wrap:anywhere}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:3px 12px;margin-top:4px;font-size:14px;color:var(--muted)}
+.butik{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--ink2)}
+.logo{max-width:40px;height:20px;object-fit:contain;border-radius:3px;flex:none}
+.tag.tilbud{color:var(--roed);font-weight:600}
+.tag.kommende{color:var(--ink2);font-weight:600}
+.tag.best{background:var(--roed);color:#fff;font-weight:700;border-radius:2px;padding:0 7px}
+.cell{text-align:right;font-size:15px;font-variant-numeric:tabular-nums}
+.cell small{color:var(--muted);font-size:13px}
 .vaerdi{text-align:right}
-.vaerdi strong{display:block;font-size:18px;font-variant-numeric:tabular-nums;letter-spacing:-.2px}
-.vaerdi small{color:var(--muted);font-size:12px}
-.head + .row .vaerdi strong{color:var(--good)}
+.vaerdi .pris{display:block;font-size:34px;line-height:1}
+.vaerdi small{color:var(--muted);font-size:13px}
+.head + .row .pris{color:var(--roed)}
 .dots{display:inline-flex;gap:3px;vertical-align:middle}
-.dots b{width:8px;height:8px;border-radius:50%;background:var(--line)}
-.q3 b{background:var(--good)} .q2 b:nth-child(-n+2){background:#e09b2d} .q1 b:first-child{background:var(--low)}
+.dots b{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--blod)}
+.q3 b,.q2 b:nth-child(-n+2),.q1 b:first-child{background:var(--blod)}
 .sub{display:none}
-.mere{display:flex;justify-content:center;padding:16px 0 4px}
-.btn{height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);padding:0 20px;font-weight:700}
-.btn:hover{border-color:#cbd0d8}
-.btn.primary{background:var(--ink);border-color:var(--ink);color:#fff}
-.lavere{margin:14px 0 0;text-align:center;font-size:14px;color:var(--muted)}
-.tom{padding:40px 20px;text-align:center;color:var(--muted)}
+.mere{display:flex;justify-content:center;padding:24px 0 4px}
+.btn{height:48px;border-radius:4px;border:1px solid var(--ink);background:#fff;padding:0 22px;font-weight:650}
+.btn:hover{background:var(--papir-lys)}
+.btn[hidden]{display:none}
+.lavere{margin:18px 0 0;text-align:center;font-size:15px;color:var(--muted)}
+.tom{padding:48px 20px;text-align:center;color:var(--muted)}
 
 /* Footer */
-footer{margin-top:44px;border-top:1px solid var(--line);background:var(--card);padding:26px 0 40px;font-size:13px;color:var(--muted)}
-footer p{margin:0 0 8px;max-width:820px}
-footer .links{display:flex;flex-wrap:wrap;gap:16px;margin-top:12px}
+footer{margin-top:64px;background:var(--blod);color:#fbe3df;padding:36px 0 48px;font-size:15px}
+footer p{margin:0 0 10px;max-width:72ch}
+footer .links{display:flex;flex-wrap:wrap;gap:10px 24px;margin-top:20px}
+footer .link,footer a{color:#fff}
+footer :focus-visible{outline-color:#fff}
 
 /* Detaljepanel */
-.sheet-bg,.modal-bg{position:fixed;inset:0;background:rgba(15,18,25,.45);z-index:50;opacity:0;pointer-events:none;transition:opacity .2s}
+.sheet-bg,.modal-bg{position:fixed;inset:0;background:rgba(58,8,14,.5);z-index:50;opacity:0;pointer-events:none;transition:opacity .2s}
 .sheet-bg.open,.modal-bg.open{opacity:1;pointer-events:auto}
-.sheet{position:fixed;z-index:60;top:0;right:0;bottom:0;width:min(460px,100%);background:var(--card);box-shadow:-12px 0 40px rgba(16,24,40,.18);transform:translateX(100%);transition:transform .25s ease;overflow-y:auto;overscroll-behavior:contain}
-.sheet.open{transform:none}
+.sheet{position:fixed;z-index:60;top:0;right:0;bottom:0;width:min(480px,100%);background:#fff;transform:translateX(100%);visibility:hidden;transition:transform .25s ease,visibility .25s;overflow-y:auto;overscroll-behavior:contain}
+.sheet.open{transform:none;visibility:visible}
 .x-bar{position:sticky;top:0;height:0;z-index:3}
-.x{position:absolute;top:10px;right:10px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.94);box-shadow:0 1px 4px rgba(16,24,40,.18);font-size:22px;line-height:1}
-.s-img{height:200px;background:var(--bg);display:flex;align-items:center;justify-content:center;font-size:64px;overflow:hidden}
+.x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:4px;border:0;background:var(--blod);color:#fff;font-size:24px;line-height:1}
+.s-img{height:240px;display:flex;align-items:center;justify-content:center;font-size:88px;color:var(--blod);overflow:hidden;padding:16px}
+.s-img:not(:has(img)){background:var(--papir-lys)}
 .s-img img{max-width:100%;max-height:100%;object-fit:contain}
-.s-body{padding:18px 22px 30px}
-.s-body h2{font-size:21px;line-height:1.25;margin:8px 0 4px;letter-spacing:-.3px}
-.s-pris{display:flex;align-items:baseline;gap:10px;margin:14px 0 4px;flex-wrap:wrap}
-.s-pris strong{font-size:30px;letter-spacing:-.6px}
+.s-body{padding:18px 26px 34px}
+.s-body h2{font-size:28px;line-height:1.08;font-weight:800;font-stretch:80%;margin:6px 0}
+.s-pris{display:flex;align-items:baseline;gap:12px;margin:12px 0 4px;flex-wrap:wrap}
+.s-pris strong{font-size:22px}
 .s-pris span{color:var(--muted)}
-.result{background:var(--good-bg);border-radius:12px;padding:14px 16px;margin:16px 0}
-.result .big{font-size:26px;font-weight:800;color:var(--good);letter-spacing:-.4px}
-.result .big small{font-size:14px;font-weight:600}
-.steps{list-style:none;margin:10px 0 0;padding:0;font-size:13.5px;color:var(--ink2)}
-.steps li{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-top:1px dashed #c9e9d4}
-.steps li span:last-child{font-weight:650;white-space:nowrap;font-variant-numeric:tabular-nums}
-.note{border-radius:10px;padding:10px 12px;font-size:13px;margin:10px 0;line-height:1.45}
-.note.ben{background:var(--bone-bg);color:var(--bone);border:1px solid #bbf0cd}
-.note.var{background:var(--info-bg);color:#1e3a8a;border:1px solid #c7d7fe}
-.note.forarb{background:var(--mid-bg);color:#7a3e05;border:1px solid #f8d9a8}
-.note.est{background:var(--bg);color:var(--ink2);border:1px solid var(--line)}
-.s-sec{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);margin:20px 0 8px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.grid>div{background:var(--bg);border-radius:10px;padding:9px 12px}
-.grid .l{font-size:12px;color:var(--muted)}
-.grid .v{font-weight:700;font-variant-numeric:tabular-nums}
+.result{background:var(--papir);color:var(--blod);border-radius:3px;padding:20px 18px 14px;margin:18px 0}
+.result .big{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.result .big .pris{font-size:64px;line-height:.8}
+.result .big small{font-size:15px;line-height:1.3;text-align:right}
+.steps{list-style:none;margin:18px 0 0;padding:0;font-size:14.5px}
+.steps li{display:flex;justify-content:space-between;gap:14px;padding:7px 0;border-top:1px solid rgba(90,12,22,.25)}
+.steps li span:last-child{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.maaltid{margin-top:8px;font-size:14.5px}
+.note{font-size:14.5px;margin:14px 0;line-height:1.5;color:var(--ink2)}
+.note strong{color:var(--ink)}
+.s-sec{font-size:17px;font-weight:700;margin:26px 0 4px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}
+.grid>div{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding:8px 0;font-size:15px}
+.grid .l{color:var(--muted)}
+.grid .v{font-weight:650;font-variant-numeric:tabular-nums;text-align:right}
 .grid .wide{grid-column:span 2}
-.eu{display:inline-block;margin-left:6px;background:var(--good);color:#fff;border-radius:6px;padding:0 6px;font-size:11px;font-weight:700;vertical-align:1px}
-.actions{display:flex;flex-direction:column;gap:8px;margin-top:20px}
-.actions a{display:flex;align-items:center;justify-content:center;height:46px;border-radius:12px;font-weight:700;text-decoration:none;border:1.5px solid var(--line);color:var(--ink)}
-.actions a.primary{background:var(--ink);border-color:var(--ink);color:#fff}
+.eu{margin-left:8px;color:var(--roed)}
+.actions{display:flex;flex-direction:column;align-items:stretch;gap:10px;margin-top:24px}
+.actions a{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:4px;font-weight:650;text-decoration:none;border:1px solid var(--ink);color:var(--ink);padding:0 12px;text-align:center}
+.actions a.primary{background:var(--blod);border-color:var(--blod);color:#fff}
+.actions a:hover{text-decoration:underline;text-underline-offset:3px}
 
 /* Modal */
-.modal{position:fixed;z-index:70;left:50%;top:50%;transform:translate(-50%,-48%);width:min(680px,calc(100% - 24px));max-height:min(86vh,900px);overflow:auto;background:var(--card);border-radius:18px;box-shadow:0 24px 64px rgba(16,24,40,.25);padding:26px 26px 22px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
-.modal.open{opacity:1;pointer-events:auto;transform:translate(-50%,-50%)}
-.modal h2{margin:0 0 12px;font-size:22px;letter-spacing:-.4px}
-.modal h3{margin:20px 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted)}
-.modal p,.modal li{font-size:14.5px;color:var(--ink2);line-height:1.6}
+.modal{position:fixed;z-index:70;left:50%;top:50%;transform:translate(-50%,-50%);width:min(700px,calc(100% - 24px));max-height:min(86vh,900px);overflow:auto;background:#fff;border-radius:4px;padding:32px 34px 28px;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+.modal.open{opacity:1;visibility:visible}
+.modal h2{margin:0 52px 14px 0;font-size:32px;line-height:1.05;font-weight:800;font-stretch:78%;color:var(--blod)}
+.modal h3{margin:24px 0 6px;font-size:17px}
+.modal p,.modal li{font-size:16px;color:var(--ink2);line-height:1.55}
 .modal p{margin:0 0 8px}
 .modal ol,.modal ul{margin:0 0 8px;padding-left:20px}
-.modal .x{top:12px;right:12px}
-.ref{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:6px}
-.ref th{text-align:left;font-size:11.5px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted);padding:6px 8px;border-bottom:2px solid var(--line)}
-.ref td{padding:7px 8px;border-bottom:1px solid var(--line2);font-variant-numeric:tabular-nums}
+.ref{width:100%;border-collapse:collapse;font-size:15px;margin-top:10px}
+.ref th{text-align:left;font-size:14px;font-weight:500;color:var(--muted);padding:6px 8px 6px 0;border-bottom:2px solid var(--ink)}
+.ref td{padding:8px 8px 8px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
 .ref td:not(:first-child),.ref th:not(:first-child){text-align:right}
-.ref .grp td{font-weight:700;padding-top:16px;color:var(--ink);border-bottom:0}
-.levels{display:grid;gap:6px;margin:6px 0 8px}
-.levels div{display:flex;gap:10px;align-items:center;font-size:14px;color:var(--ink2)}
+.ref .dots{margin-right:7px}
+.ref .grp td{font-weight:750;padding-top:20px;color:var(--blod)}
+.levels{display:grid;gap:8px;margin:10px 0}
+.levels div{display:flex;gap:12px;align-items:center;font-size:15px;color:var(--ink2)}
 
-/* Mobil */
+@media (max-width:1000px){
+  .hero{grid-template-columns:minmax(0,1fr) 320px;gap:32px}
+  .cats{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
 @media (max-width:760px){
-  .wrap{padding:0 14px}
-  .top-inner{height:54px}
-  .fresh .txt-lang{display:none}
-  .hero{padding:20px 0 12px}
-  .hero p{font-size:15px}
-  .cats{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:4px -14px 12px;padding:2px 14px 6px;scrollbar-width:none}
+  .wrap{padding:0 16px}
+  .top-inner{height:58px}
+  .fresh{font-size:13px}
+  .hero{grid-template-columns:minmax(0,1fr);gap:24px;padding-top:14px;padding-bottom:30px}
+  .hero h1{font-size:clamp(38px,11.5vw,56px);margin-bottom:14px}
+  .hero p{font-size:16px}
+  .etiket{max-width:400px;grid-template-columns:76px minmax(0,1fr);padding:14px}
+  .etiket .thumb{width:76px;height:76px}
+  .etiket .pris{font-size:60px}
+  .cats{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x proximity;margin:18px -16px 6px;padding:0 16px;scroll-padding:16px;scrollbar-width:none}
   .cats::-webkit-scrollbar{display:none}
-  .cat{flex:0 0 auto;min-width:150px;scroll-snap-align:start;padding:8px 12px}
+  .cat{flex:0 0 154px;scroll-snap-align:start}
   .toolbar{padding:8px 0}
-  .tools{width:100%;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none;padding-bottom:2px}
+  .search{flex-basis:100%}
+  .tools{width:calc(100% + 32px);margin:0 -16px;padding:0 16px 2px;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}
   .tools::-webkit-scrollbar{display:none}
   .sort span{display:none}
   .dd-panel{position:fixed;top:auto;left:12px;right:12px;bottom:12px;max-height:60vh}
   .head{display:none}
-  .row{grid-template-columns:44px minmax(0,1fr) auto;gap:10px;padding:12px}
-  .rank{display:none}
-  .thumb{width:44px;height:44px;font-size:20px}
-  .cell{display:none}
-  .sub{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:4px;font-size:12.5px;color:var(--ink2)}
-  .vaerdi strong{font-size:16px}
-  .vaerdi small{display:block;max-width:74px;margin-left:auto;line-height:1.25}
-  .sheet{top:auto;width:100%;max-height:92vh;border-radius:18px 18px 0 0;transform:translateY(100%)}
-  .s-img{height:170px}
-  .modal{padding:22px 18px 18px}
+  .row{grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:start}
+  .rank,.cell{display:none}
+  .thumb{width:56px;height:56px}
+  .navn{font-size:16px}
+  .sub{display:flex;flex-wrap:wrap;gap:2px 12px;margin-top:4px;font-size:14px;color:var(--ink2);align-items:center}
+  .vaerdi .pris{font-size:30px}
+  .vaerdi small{display:block;max-width:76px;margin:4px 0 0 auto;line-height:1.2}
+  .sheet{top:auto;width:100%;max-height:92vh;transform:translateY(100%)}
+  .s-img{height:200px}
+  .s-body{padding:16px 18px 28px}
+  .modal{padding:24px 18px 20px}
 }
+@media (max-width:400px){.grid{grid-template-columns:minmax(0,1fr)}.grid .wide{grid-column:auto}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -211,20 +241,26 @@ footer .links{display:flex;flex-wrap:wrap;gap:16px;margin-top:12px}
 
 <header class="top">
   <div class="wrap top-inner">
-    <a class="brand" href="./" aria-label="Billig Protein — forside">
-      <svg viewBox="0 0 40 28" aria-hidden="true"><path d="M3 7 L11 14 L3 21 M11 14 L19 7 L27 14 L36 7" stroke="currentColor" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M27 14 V25" stroke="#2d8a57" stroke-width="3.2" stroke-linecap="round"/></svg>
-      <span>Billig<b>Protein</b></span>
+    <a class="brand" href="./" aria-label="Billig Protein, forside">
+      <svg viewBox="0 0 40 28" aria-hidden="true"><path d="M3 7 L11 14 L3 21 M11 14 L19 7 L27 14 L36 7" stroke="currentColor" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M27 14 V25" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg>
+      <span>Billig Protein</span>
     </a>
-    <div class="fresh" id="fresh"><span class="dot"></span><span id="fresh-txt"></span></div>
+    <div class="fresh" id="fresh"><span id="fresh-txt"></span></div>
   </div>
 </header>
 
-<main class="wrap">
-  <section class="hero">
+<div class="hero-felt">
+  <section class="hero wrap">
+    <div>
     <h1>Hvor får du mest protein for pengene?</h1>
     <p>Vi sammenligner <strong id="h-antal">–</strong> proteinrige varer fra <strong id="h-butikker">–</strong> butikker og regner ud, hvad 100 g protein koster — justeret for hvor godt kroppen kan udnytte det. <button class="link" data-modal="metode">Sådan regner vi</button></p>
     <p><small>Fra Rema 1000 er hele webshoppens sortiment med. Fra de øvrige butikker kun ugens tilbud, og deres næringstal er estimater (~). Listen viser derfor ikke, hvilken butik der generelt er billigst.</small></p>
+    </div>
+    <button class="etiket" id="etiket" hidden></button>
   </section>
+</div>
+
+<main class="wrap">
 
   <nav class="cats" id="cats" aria-label="Kategorier"></nav>
 
@@ -236,10 +272,10 @@ footer .links{display:flex;flex-wrap:wrap;gap:16px;margin-top:12px}
     </label>
     <div class="tools">
       <div class="dd" id="butik-dd">
-        <button class="chip" id="butik-btn" aria-haspopup="true" aria-expanded="false">Alle butikker ▾</button>
+        <button class="chip" id="butik-btn" aria-haspopup="true" aria-expanded="false">Alle butikker</button>
         <div class="dd-panel" id="butik-panel" role="menu"></div>
       </div>
-      <button class="chip" data-filter="tilbud" aria-pressed="false">🏷️ Kun tilbud</button>
+      <button class="chip" data-filter="tilbud" aria-pressed="false">Kun tilbud</button>
       <button class="chip" data-filter="forarb" aria-pressed="false">Skjul forarbejdet</button>
       <label class="sort"><span>Sortér</span>
         <select id="sort" aria-label="Sortering">
@@ -334,12 +370,7 @@ footer .links{display:flex;flex-wrap:wrap;gap:16px;margin-top:12px}
   var KAT = {};
   KATS.forEach(function (k) { KAT[k.key] = k; });
 
-  var BUTIK_FARVE = {
-    "Rema 1000": "#cc0000", "Netto": "#f2b705", "Lidl": "#0050aa", "føtex": "#00745a", "Bilka": "#00539f",
-    "MENY": "#00703c", "SPAR": "#e30613", "Kvickly": "#c0003c", "Coop 365": "#e07000", "SuperBrugsen": "#00853f",
-    "Brugsen": "#00853f", "Dagli'Brugsen": "#00853f", "Lokal Brugsen": "#00853f", "LET-KØB": "#3a7d44",
-    "Min Købmand": "#3a7d44", "Løvbjerg": "#e4001b", "ABC Lavpris": "#005a9e", "Irma": "#1f3c88", "fakta": "#e2001a"
-  };
+  var LOGOER = DATA.logoer || {};
 
   function z(n) { return String(n).padStart(2, "0"); }
   function lokalDato(d) { return d.getFullYear() + "-" + z(d.getMonth() + 1) + "-" + z(d.getDate()); }
@@ -376,8 +407,36 @@ footer .links{display:flex;flex-wrap:wrap;gap:16px;margin-top:12px}
     if (p.start && p.start > DAG) return '<span class="tag kommende">Tilbud fra ' + dato(p.start) + "</span>";
     return '<span class="tag tilbud">Tilbud til ' + dato(p.slut) + "</span>";
   }
-  function butikTag(navn) { return '<span class="butik" style="--c:' + (BUTIK_FARVE[navn] || "#6b7280") + '"><i></i>' + esc(navn) + "</span>"; }
-  function ikon(p) { return (KAT[p.kat] || {}).ikon || "🛒"; }
+  function butikTag(navn) {
+    var l = LOGOER[navn];
+    return '<span class="butik">' + (l ? '<img class="logo" src="' + esc(l) + '" alt="">' : "") + esc(navn) + "</span>";
+  }
+  // Ikoner fra Lucide (ISC, lucide.dev) — osten fra Tabler Icons (MIT, tabler.io/icons)
+  var IKON = {
+    alle: '<path d="m15 11-1 9"/><path d="m19 11-4-7"/><path d="M2 11h20"/><path d="m3.5 11 1.6 7.4a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6l1.7-7.4"/><path d="M4.5 15.5h15"/><path d="m5 11 4-7"/><path d="m9 11 1 9"/>',
+    kylling: '<path d="M15.4 15.63a7.875 6 135 1 1 6.23-6.23 4.5 3.43 135 0 0-6.23 6.23"/><path d="m8.29 12.71-2.6 2.6a2.5 2.5 0 1 0-1.65 4.65A2.5 2.5 0 1 0 8.7 18.3l2.59-2.59"/>',
+    okse: '<path d="M16.4 13.7A6.5 6.5 0 1 0 6.28 6.6c-1.1 3.13-.78 3.9-3.18 6.08A3 3 0 0 0 5 18c4 0 8.4-1.8 11.4-4.3"/><path d="m18.5 6 1.754 3.5a6.48 6.48 0 0 1-1.854 8.2C15.4 20.2 11 22 7 22a3 3 0 0 1-2.68-1.66L2.4 16.5"/><circle cx="12.5" cy="8.5" r="2.5"/>',
+    svin: '<path d="M13.144 21.144A7.274 10.445 45 1 0 2.856 10.856"/><path d="M13.144 21.144A7.274 4.365 45 0 0 2.856 10.856a7.274 4.365 45 0 0 10.288 10.288"/><path d="M16.565 10.435 18.6 8.4a2.501 2.501 0 1 0 1.65-4.65 2.5 2.5 0 1 0-4.66 1.66l-2.024 2.025"/><path d="m8.5 16.5-1-1"/>',
+    fisk: '<path d="M6.5 12c.94-3.46 4.94-6 8.5-6s6.06 2.54 7 6c-.94 3.47-3.44 6-7 6s-7.56-2.53-8.5-6"/><path d="M18 12v.5"/><path d="M16 17.93a9.77 9.77 0 0 1 0-11.86"/><path d="M7 10.67C7 8 5.58 5.97 2.73 5.5c-1 1.5-1 5 .23 6.5-1.24 1.5-1.24 5-.23 6.5C5.58 18.03 7 16 7 13.33"/><path d="M10.46 7.26C10.2 5.88 9.17 4.24 8 3h5.8a2 2 0 0 1 1.98 1.67l.23 1.4"/><path d="m16.01 17.93-.23 1.4A2 2 0 0 1 13.8 21H9.5a5.96 5.96 0 0 0 1.49-3.98"/>',
+    aeg: '<path d="M12 2C8 2 4 8 4 14a8 8 0 0 0 16 0c0-6-4-12-8-12"/>',
+    mejeri: '<path d="M8 2h8"/><path d="M9 2v2.789a4 4 0 0 1-.672 2.219l-.656.984A4 4 0 0 0 7 10.212V20a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-9.789a4 4 0 0 0-.672-2.219l-.656-.984A4 4 0 0 1 15 4.788V2"/><path d="M7 15a6.47 6.47 0 0 1 5 0 6.47 6.47 0 0 0 5 0"/>',
+    ost: '<path d="M4.519 20.008l16.481 -.008v-3.5a2 2 0 1 1 0 -4v-3.5h-16.722"/><path d="M21 9l-9.385 -4.992c-2.512 .12 -4.758 1.42 -6.327 3.425c-1.423 1.82 -2.288 4.221 -2.288 6.854c0 2.117 .56 4.085 1.519 5.721"/><path d="M15 13v.01"/><path d="M8 13v.01"/><path d="M11 16v.01"/>',
+    plante: '<path d="M14 9.536V7a4 4 0 0 1 4-4h1.5a.5.5 0 0 1 .5.5V5a4 4 0 0 1-4 4 4 4 0 0 0-4 4c0 2 1 3 1 5a5 5 0 0 1-1 3"/><path d="M4 9a5 5 0 0 1 8 4 5 5 0 0 1-8-4"/><path d="M5 21h14"/>',
+    paalaeg: '<path d="m2.37 11.223 8.372-6.777a2 2 0 0 1 2.516 0l8.371 6.777"/><path d="M21 15a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1h-5.25"/><path d="M3 15a1 1 0 0 0-1 1v2a1 1 0 0 0 1 1h9"/><path d="m6.67 15 6.13 4.6a2 2 0 0 0 2.8-.4l3.15-4.2"/><rect width="20" height="4" x="2" y="11" rx="1"/>',
+    protein: '<path d="M17.596 12.768a2 2 0 1 0 2.829-2.829l-1.768-1.767a2 2 0 0 0 2.828-2.829l-2.828-2.828a2 2 0 0 0-2.829 2.828l-1.767-1.768a2 2 0 1 0-2.829 2.829z"/><path d="m2.5 21.5 1.4-1.4"/><path d="m20.1 3.9 1.4-1.4"/><path d="M5.343 21.485a2 2 0 1 0 2.829-2.828l1.767 1.768a2 2 0 1 0 2.829-2.829l-6.364-6.364a2 2 0 1 0-2.829 2.829l1.768 1.767a2 2 0 0 0-2.828 2.829z"/><path d="m9.6 14.4 4.8-4.8"/>',
+    andet: '<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2zm0 0v7"/>',
+    pil: '<path d="m6 9 6 6 6-6"/>'
+  };
+  function svg(navn) { return '<svg class="ikon" viewBox="0 0 24 24" aria-hidden="true">' + (IKON[navn] || IKON.alle) + "</svg>"; }
+  function etiketPris(v) {
+    var d = tal(v, 2).split(",");
+    return '<span class="pris">' + d[0] + '<span class="sr">,</span><sup>' + d[1] + '</sup><span class="sr"> kr</span></span>';
+  }
+  function thumb(p) {
+    return p.img
+      ? '<span class="thumb" data-ikon="' + p.kat + '"><img src="' + esc(p.img) + '" alt="" loading="lazy" referrerpolicy="no-referrer"></span>'
+      : '<span class="thumb noimg">' + svg(p.kat) + "</span>";
+  }
   function norm(s) { return String(s || "").toLowerCase().trim(); }
 
   ALLE.forEach(function (p) { p._s = norm(p.navn + " " + p.butik + " " + ((KAT[p.kat] || {}).navn || "")); });
@@ -439,28 +498,25 @@ footer .links{display:flex;flex-wrap:wrap;gap:16px;margin-top:12px}
       s.n++; if (p.eff < s.min) s.min = p.eff;
     });
     var alleMin = base.reduce(function (m, p) { return Math.min(m, p.eff); }, Infinity);
-    var html = katKnap("alle", "🛒", "Alle varer", base.length, alleMin);
+    var html = katKnap("alle", "Alle varer", base.length, alleMin);
     KATS.forEach(function (k) {
       var s = stats[k.key];
       if (!s && k.key === "andet") return;
-      html += katKnap(k.key, k.ikon, k.navn, s ? s.n : 0, s ? s.min : null);
+      html += katKnap(k.key, k.navn, s ? s.n : 0, s ? s.min : null);
     });
     $("cats").innerHTML = html;
   }
-  function katKnap(key, ik, navn, n, min) {
+  function katKnap(key, navn, n, min) {
     var on = state.kat === key;
     return '<button class="cat" data-kat="' + key + '" aria-pressed="' + on + '"' + (n || on ? "" : " disabled") + ">" +
-      '<span class="ik" aria-hidden="true">' + ik + '</span><span class="nv">' + esc(navn) + "</span>" +
-      '<span class="sm">' + (min != null && isFinite(min) ? "fra <b>" + kr(min) + "</b> · " : "") + n + (n === 1 ? " vare" : " varer") + "</span></button>";
+      svg(key) + '<span class="nv">' + esc(navn) + "</span>" +
+      '<span class="sm">' + n + (n === 1 ? " vare" : " varer") + (min != null && isFinite(min) ? "<br>fra " + kr(min) : "") + "</span></button>";
   }
 
   function rowHtml(p, i) {
     var best = i === 0 && state.sort === "eff" ? '<span class="tag best">Billigst</span>' : "";
-    var thumb = p.img
-      ? '<div class="thumb" data-emo="' + ikon(p) + '"><img src="' + esc(p.img) + '" alt="" loading="lazy" referrerpolicy="no-referrer"></div>'
-      : '<div class="thumb noimg" data-emo="' + ikon(p) + '"></div>';
     return '<article class="row" tabindex="0" data-id="' + esc(p.id) + '">' +
-      '<div class="rank">' + (i + 1) + "</div>" + thumb +
+      '<div class="rank">' + (i + 1) + "</div>" + thumb(p) +
       '<div class="main"><div class="navn">' + esc(p.navn) + "</div>" +
         '<div class="meta">' + butikTag(p.butik) + "<span>" + vaegtTxt(p) + "</span>" + tilbudTag(p) + best + "</div>" +
         '<div class="sub"><span>' + krFast(p.pris) + "</span><span>" + (p.est ? "~" : "") + tal(p.prot, 1) + " g protein/100 g</span>" + dots(p.pdcaas) + "</div>" +
@@ -468,7 +524,7 @@ footer .links{display:flex;flex-wrap:wrap;gap:16px;margin-top:12px}
       '<div class="cell">' + krFast(p.pris) + "</div>" +
       '<div class="cell"' + (p.est ? ' title="Estimeret ud fra varetypen"' : "") + ">" + (p.est ? "~" : "") + tal(p.prot, 1) + " g<small> /100 g</small></div>" +
       '<div class="cell">' + dots(p.pdcaas) + "</div>" +
-      '<div class="vaerdi"><strong>' + kr(state.sort === "raa" ? p.raa : p.eff) + "</strong><small>pr. 100 g protein</small></div>" +
+      '<div class="vaerdi">' + etiketPris(state.sort === "raa" ? p.raa : p.eff) + "<small>pr. 100 g protein</small></div>" +
       "</article>";
   }
 
@@ -491,7 +547,7 @@ footer .links{display:flex;flex-wrap:wrap;gap:16px;margin-top:12px}
 
     var filtre = state.q || state.butikker.length || state.tilbud || state.forarb || state.kat !== "alle";
     $("info").innerHTML = "<span>" + liste.length + (liste.length === 1 ? " vare" : " varer") +
-      (state.sort === "raa" ? "" : " · *justeret for proteinkvalitet") + "</span>" +
+      (state.sort === "raa" ? "" : ", *justeret for proteinkvalitet") + "</span>" +
       (filtre ? '<button class="link" id="nulstil2">Nulstil filtre</button>' : "");
 
     var lavere = ALLE.filter(function (p) { return !p.hoj && matcher(p, true, false); }).length;
@@ -501,8 +557,8 @@ footer .links{display:flex;flex-wrap:wrap;gap:16px;margin-top:12px}
 
     document.querySelectorAll("[data-filter]").forEach(function (b) { b.setAttribute("aria-pressed", String(!!state[b.dataset.filter])); });
     $("butik-btn").innerHTML = state.butikker.length
-      ? (state.butikker.length === 1 ? esc(state.butikker[0]) : "Butikker") + ' <span class="cnt">' + state.butikker.length + "</span> ▾"
-      : "Alle butikker ▾";
+      ? (state.butikker.length === 1 ? esc(state.butikker[0]) : "Butikker") + ' <span class="cnt">' + state.butikker.length + "</span>" + svg("pil")
+      : "Alle butikker" + svg("pil");
     skrivHash();
   }
 
@@ -526,20 +582,20 @@ footer .links{display:flex;flex-wrap:wrap;gap:16px;margin-top:12px}
     var k = kval(p.pdcaas);
     var maaltid = p.eff * 0.3;
 
-    var trin = '<li><span>Protein i pakken (' + vaegtTxt(p) + " × " + tal(p.prot, 1) + " g/100 g)</span><span>" + tal(protPakke, 0) + " g</span></li>";
-    if (p.spiselig) trin += "<li><span>Minus knogler (ca. " + Math.round((1 - spis) * 100) + " % af vægten)</span><span>" + tal(efterBen, 0) + " g</span></li>";
-    trin += "<li><span>Proteinkvalitet " + tal(p.pdcaas, 2) + " → kroppen kan udnytte</span><span>" + tal(optag, 0) + " g</span></li>";
-    trin += "<li><span>" + krFast(p.pris) + " ÷ " + tal(optag, 0) + " g × 100</span><span>" + krFast(p.eff) + "</span></li>";
+    var trin = "<li><span>Protein i hele pakken</span><span>" + tal(protPakke, 0) + " g</span></li>";
+    if (p.spiselig) trin += "<li><span>Når knoglerne er trukket fra</span><span>" + tal(efterBen, 0) + " g</span></li>";
+    trin += "<li><span>Så meget kan din krop bruge (" + Math.round(p.pdcaas * 100) + " %)</span><span>" + tal(optag, 0) + " g</span></li>";
+    trin += "<li><span>" + krFast(p.pris) + " for " + tal(optag, 0) + " g. 100 g koster altså</span><span>" + krFast(p.eff) + "</span></li>";
 
     var noter = "";
-    if (p.vaegt_max) noter += '<div class="note var">⚖️ <strong>Variabel pakkevægt.</strong> Tilbuddet gælder ' + vaegtTxt(p) + ". Vi regner med den mindste vægt, så du kan få mere for pengene i praksis.</div>";
-    if (p.ben) noter += '<div class="note ben">🦴 <strong>Indeholder knogler.</strong> Næringsindholdet gælder det spiselige kød, men pakkens vægt inkluderer knogler. Vi regner med, at ca. ' + Math.round(spis * 100) + " % af vægten kan spises.</div>";
-    if (p.forarb) noter += '<div class="note forarb">⚠️ <strong>Forarbejdet vare.</strong> Proteinkvaliteten er nedjusteret, fordi varen typisk indeholder fyld, panering eller bindemidler.' + (p.usikker ? " Kulhydrat og kalorier kan være undervurderet." : "") + "</div>";
-    if (p.est) noter += '<div class="note est">~ <strong>Estimeret næringsindhold.</strong> Tilbudsaviser oplyser ikke næringsindhold, så tallene er gennemsnit for varetypen. Tjek altid emballagen — især for mærkevarer og varianter med smag.' + (p.eller ? "<br>Del af tilbuddet «" + esc(p.eller) + "»." : "") + "</div>";
+    if (p.vaegt_max) noter += '<div class="note var"><strong>Variabel pakkevægt.</strong> Tilbuddet gælder ' + vaegtTxt(p) + ". Vi regner med den mindste vægt, så du kan få mere for pengene i praksis.</div>";
+    if (p.ben) noter += '<div class="note ben"><strong>Indeholder knogler.</strong> Næringsindholdet gælder det spiselige kød, men pakkens vægt inkluderer knogler. Vi regner med, at ca. ' + Math.round(spis * 100) + " % af vægten kan spises.</div>";
+    if (p.forarb) noter += '<div class="note forarb"><strong>Forarbejdet vare.</strong> Proteinkvaliteten er nedjusteret, fordi varen typisk indeholder fyld, panering eller bindemidler.' + (p.usikker ? " Kulhydrat og kalorier kan være undervurderet." : "") + "</div>";
+    if (p.est) noter += '<div class="note est"><strong>Estimeret næringsindhold.</strong> Tilbudsaviser oplyser ikke næringsindhold, så tallene er gennemsnit for varetypen. Tjek altid emballagen — især for mærkevarer og varianter med smag.' + (p.eller ? "<br>Del af tilbuddet «" + esc(p.eller) + "»." : "") + "</div>";
 
     var img = p.img
-      ? '<div class="s-img" data-emo="' + ikon(p) + '"><img src="' + esc(p.img) + '" alt="" referrerpolicy="no-referrer"></div>'
-      : '<div class="s-img" aria-hidden="true">' + ikon(p) + "</div>";
+      ? '<div class="s-img" data-ikon="' + p.kat + '"><img src="' + esc(p.img) + '" alt="" referrerpolicy="no-referrer"></div>'
+      : '<div class="s-img" >' + svg(p.kat) + "</div>";
     var tilbud = p.slut ? '<div class="meta">' + tilbudTag(p) + (p.start ? "<span>" + dato(p.start) + " – " + dato(p.slut) + "</span>" : "") + "</div>" : "";
     var andel = p.andel != null ? tal(p.andel, 0) + " %" + (p.andel >= 20 && !p.est ? '<span class="eu">Højt protein</span>' : "") : "–";
     var g = function (v) { return v == null ? "–" : (p.est ? "~" : "") + tal(v, 1) + " g"; };
@@ -547,10 +603,10 @@ footer .links{display:flex;flex-wrap:wrap;gap:16px;margin-top:12px}
     $("sheet-body").innerHTML = img +
       '<div class="s-body">' + butikTag(p.butik) +
       "<h2>" + esc(p.navn) + "</h2>" + tilbud +
-      '<div class="s-pris"><strong>' + krFast(p.pris) + "</strong><span>" + vaegtTxt(p) + " · " + enhedTxt(p) + "</span></div>" +
-      '<div class="result"><div class="big">' + krFast(p.eff) + " <small>pr. 100 g protein</small></div>" +
+      '<div class="s-pris"><strong>' + krFast(p.pris) + "</strong><span>" + vaegtTxt(p) + ", " + enhedTxt(p) + "</span></div>" +
+      '<div class="result"><div class="big">' + etiketPris(p.eff) + "<small>kr for 100 g protein,<br>som din krop kan bruge</small></div>" +
         '<ul class="steps">' + trin + "</ul>" +
-        '<div style="margin-top:8px;font-size:13px;color:var(--ink2)">Et måltid med 30 g protein koster ca. <strong>' + krFast(maaltid) + "</strong>.</div></div>" +
+        '<div class="maaltid">Et måltid med 30 g protein koster ca. <strong>' + krFast(maaltid) + "</strong>.</div></div>" +
       noter +
       '<div class="s-sec">Næringsindhold pr. 100 g</div>' +
       '<div class="grid"><div><div class="l">Protein</div><div class="v" style="color:var(--good)">' + g(p.prot) + "</div></div>" +
@@ -564,8 +620,8 @@ footer .links{display:flex;flex-wrap:wrap;gap:16px;margin-top:12px}
         '<div><div class="l">PDCAAS</div><div class="v">' + tal(p.pdcaas, 2) + "</div></div>" +
         (p.pdcaas_grundlag ? '<div class="wide"><div class="l">Vurderet ud fra</div><div class="v" style="font-weight:600">' + esc(p.pdcaas_grundlag) + "</div></div>" : "") + "</div>" +
       '<div class="actions">' +
-        (p.url ? '<a class="primary" href="' + esc(p.url) + '" target="_blank" rel="noopener">Se varen hos ' + esc(p.butik) + " ↗</a>" : "") +
-        '<a href="https://www.google.com/search?q=' + encodeURIComponent(p.butik + " " + p.navn) + '" target="_blank" rel="noopener">Søg efter varen ↗</a>' +
+        (p.url ? '<a class="primary" href="' + esc(p.url) + '" target="_blank" rel="noopener">Se varen hos ' + esc(p.butik) + "</a>" : "") +
+        '<a href="https://www.google.com/search?q=' + encodeURIComponent(p.butik + " " + p.navn) + '" target="_blank" rel="noopener">Søg efter varen</a>' +
         '<button class="link" data-modal="metode" style="margin-top:4px">Hvordan regner I?</button>' +
       "</div></div>";
     $("sheet").scrollTop = 0;
@@ -600,11 +656,10 @@ footer .links{display:flex;flex-wrap:wrap;gap:16px;margin-top:12px}
   // Billeder der ikke kan hentes, erstattes af varens ikon ("error" bobler ikke, derfor capture)
   document.addEventListener("error", function (e) {
     var img = e.target;
-    var boks = img.tagName === "IMG" && img.closest("[data-emo]");
+    var boks = img.tagName === "IMG" && img.closest("[data-ikon]");
     if (!boks) return;
-    img.remove();
-    if (boks.classList.contains("thumb")) boks.classList.add("noimg");
-    else boks.textContent = boks.dataset.emo;
+    boks.innerHTML = svg(boks.dataset.ikon);
+    boks.classList.add("noimg");
   }, true);
 
   document.addEventListener("click", function (e) {
@@ -629,7 +684,7 @@ footer .links{display:flex;flex-wrap:wrap;gap:16px;margin-top:12px}
     if (t.id === "butik-ryd") { state.butikker = []; renderButikPanel(); render(); return; }
     if (t.id === "butik-luk") { $("butik-dd").classList.remove("open"); return; }
     if (!t.closest("#butik-dd")) $("butik-dd").classList.remove("open");
-    var row = t.closest(".row");
+    var row = t.closest(".row, .etiket");
     if (row) aabnVare(row.dataset.id);
   });
   $("butik-panel").addEventListener("change", function (e) {
@@ -653,6 +708,14 @@ footer .links{display:flex;flex-wrap:wrap;gap:16px;margin-top:12px}
     var butikker = {}; hoj.forEach(function (p) { butikker[p.butik] = 1; });
     $("h-antal").textContent = hoj.length.toLocaleString("da-DK");
     $("h-butikker").textContent = Object.keys(butikker).length;
+    var top = ALLE.filter(function (p) { return aktiv(p) && p.hoj && !(p.start && p.start > DAG); }).sort(SORT.eff)[0];
+    if (top) {
+      $("etiket").dataset.id = top.id;
+      $("etiket").innerHTML = thumb(top) + '<span><span class="over">Billigst lige nu</span><span class="vare" style="display:block">' + esc(top.navn) +
+        '</span><span class="hos">' + butikTag(top.butik) + "<span>" + vaegtTxt(top) + " til " + krFast(top.pris) + "</span></span></span>" +
+        '<span class="bund"><span>100 g protein<br>koster</span>' + etiketPris(top.eff) + "</span>";
+      $("etiket").hidden = false;
+    }
     if (meta.repo) { $("repo-link").href = meta.repo; $("repo-link").hidden = false; }
     if (meta.genereret) {
       var g = new Date(meta.genereret), nu = new Date();
