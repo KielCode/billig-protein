@@ -470,7 +470,7 @@ def ekstraher_vaegt_interval(tekst: str) -> tuple[float | None, float | None]:
 def ekstraher_vaegt(tekst: str) -> float | None:
     """
     Forsøger at udtrække vægt i gram fra produkttekst.
-    Håndterer: '500g', '500 g', '1 kg', '1,5 kg', '2x500g', '6 stk', '12 stk' (æg),
+    Håndterer: '500g', '500 g', '1 kg', '1,5 kg', '2x500g', '6 stk', '12 stk' (kun æg),
                '1/2 kg' (brøker), '½ kg' (unicode-brøk),
                '800-1600 g' (intervaller → bruger minimum, konservativt estimat).
 
@@ -478,21 +478,25 @@ def ekstraher_vaegt(tekst: str) -> float | None:
     """
     t = _normalisér_tekst(tekst)
 
-    # "6 stk" eller "12 stk" → æg ≈ 60g/stk
-    m = re.search(r"(\d+)\s*stk", t)
-    if m:
-        stk = int(m.group(1))
-        if "æg" in t or stk in (4, 6, 10, 12, 15, 18, 20, 24, 30):
-            return stk * 60.0
+    # "6 stk" eller "8-12 stk" → æg ≈ 60g/stk (mindste antal). Kun æg, og kun pakker:
+    # "maks. 6 stk. pr. kunde" er en købsgrænse, og "1 stk." er ikke en bakke æg.
+    if har_noegleord("æg", t):
+        uden_graenser = re.sub(r"(?:maks|max|flere end|højst)\.?\s*\d+\s*stk|\d+\s*stk\.?\s*pr\.?\s*(?:kunde|variant|dag|husstand)", " ", t)
+        m = re.search(r"(\d+)(?:\s*[-–]\s*\d+)?\s*stk", uden_graenser)
+        if m and int(m.group(1)) >= 4:
+            return int(m.group(1)) * 60.0
 
     # BRØKER: "1/2 kg" → 500g, "3/4 kg" → 750g
     m = re.search(r"(\d+)/(\d+)\s*(kg|g)\b", t)
     if m:
-        taeller = float(m.group(1))
-        naevner = float(m.group(2))
-        enhed   = m.group(3)
-        if naevner > 0:
-            return (taeller / naevner) * (1000 if enhed == "kg" else 1)
+        foerste = float(m.group(1))
+        anden   = float(m.group(2))
+        f       = 1000 if m.group(3) == "kg" else 1
+        if 0 < foerste < anden <= 10:
+            return foerste / anden * f
+        # "200/440 g" er drænet vægt og samlet vægt → brug den mindste
+        if foerste > 0 and anden > 0:
+            return min(foerste, anden) * f
 
     # NYT: Interval "800-1600 g" → brug minimum (konservativt)
     m = re.search(r"(\d+\.?\d*)\s*[-–]\s*(\d+\.?\d*)\s*(kg|g)\b", t)
