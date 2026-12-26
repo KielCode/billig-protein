@@ -161,6 +161,8 @@ def find_kategori(p: dict) -> str:
 
     if sub in PAALAEG_SUB:
         return "paalaeg"
+    if sub == "kosttilskud":  # skal stå før ost-tjekket, for "kosttilskud" indeholder "ost"
+        return "protein"
     if "protein" in n and (sub in {"kosttilskud", "chokolade m.v.", "chips og snacks"}
                            or any(k in n for k in ("pulver", "bar", "whey", "chips", "shake"))):
         return "protein"
@@ -186,6 +188,56 @@ def find_kategori(p: dict) -> str:
         if any(o in sub for o in ord_):
             return key
     return "andet"
+
+
+# ── Kost ──────────────────────────────────────────────────────────────────────
+# Vi har ingen ingredienslister, kun navn og kategori. Reglerne er derfor forsigtige:
+# en vare vises kun under et kostvalg, når navn og kategori peger klart på det.
+_SVIN = (r"svin|gris|flæsk|bacon|skinke|medister|spare ?rib|pork|kotelet|hamburgerryg|kamsteg|ribben|nakke|"
+         r"salami|chorizo|pepperoni|salame|serrano|parma|prosciutto|pancetta|mortadella|cordon bleu|carbonara")
+# Kan være blandet med svin, selv om navnet nævner et andet dyr (fx fedt eller tarm)
+_BLANDET = r"pølse|postej|pat[eéè]|salsiccia|wurst|frankfurter|sylte|beef stick"
+_FARS = r"frikadelle|karbonade|kødbolle|melbolle|nugget|schnitzel|gyros|kebab"
+_ANDET_KOED = r"kylling|kalkun|fjerkræ|chicken|okse|kalv|kvæg|beef"
+_FISK = r"laks|tun\b|m\.tun|makrel|sild|torsk|rejer?|skaldyr|fisk|\brogn"
+_VEGGIE = r"vegansk|vegetar|veggie|plantebaseret|plantehak|plantepostej"
+_VEGANSK = (r"vegansk|plantehak|plantepostej|tofu|tempeh|edamame|linser|bønner|kikært|ærter\b|"
+            r"^(?:mandler|cashewnødder|pistaciekerner|pistacienødder|peanuts|chiafrø|græskarkerner|mandelsplitter|solgryn)$|"
+            r"^havregryn|^(?:penne|fusilli|spaghetti) fuldkorn")
+_VEGETARISK = r"nødde|mandler|peanuts|kerner$|havregryn|grød$|margherita|couscous"
+_DYRISK_OSTELOEBE = r"parmi|parmesan|grana|gorgonzola"   # traditionelt lavet med osteløbe fra kalvemave
+
+
+def kost(navn: str, kat: str) -> int:
+    """0 = ukendt eller svinekød, 1 = uden svinekød, 2 = også vegetarisk, 3 = også vegansk."""
+    n = navn.lower()
+    har = lambda m: re.search(m, n) is not None
+    if har(_VEGGIE):
+        return 3 if har(r"vegansk|plantehak|plantepostej") else 2
+    if kat == "svin" or (har(_SVIN) and not har(r"kalkun ?bacon")):
+        return 0
+    if har(r"mørbradbøf") and not har(_ANDET_KOED):  # er ofte svin
+        return 0
+    koed = har(_ANDET_KOED) or har(_FISK) or har(r"kød|bøf|steak|" + _BLANDET + "|" + _FARS)
+    if kat == "plante":
+        return (3 if har(_VEGANSK) else 2) if not koed or har(r"grillpølse") else 0
+    if kat == "mejeri":
+        return 0 if koed else 3 if har(r"\balpro\b") else 1 if har(r"mousse") else 2
+    if kat == "ost":
+        return 1 if har(_FISK) or har(_DYRISK_OSTELOEBE) or har(r"one meal|flavour") else 2
+    if kat == "aeg":
+        return 1 if koed or har(r"sandwich|salat") else 2
+    if kat == "protein":
+        return 1
+    if kat == "fisk":
+        return 1
+    if kat == "andet" and not koed:
+        return 3 if har(_VEGANSK) else 2 if har(_VEGETARISK) else 0
+    if har(_BLANDET):
+        return 0
+    if kat in ("kylling", "okse") and not har(_FARS):
+        return 1
+    return 1 if har(_ANDET_KOED) or har(r"roastbeef|\btun\b") else 0
 
 
 def er_ben_i(navn: str) -> bool:
@@ -300,6 +352,7 @@ def kurater(produkter: list[dict]) -> tuple[list[dict], dict]:
             "forarb": bool(p.get("is_processed")),
             "usikker": bool(p.get("naering_usikker")),
             "ben": spiselig < 1.0,
+            "kost": kost(navn, kat),
             "spiselig": spiselig if spiselig < 1.0 else None,
             "eller": pænt_navn(p.get("eller_original")) if p.get("eller_original") else None,
         })
