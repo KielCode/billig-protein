@@ -167,6 +167,9 @@ NAERING_LOOKUP: list[tuple[str, dict]] = [
     ("kvark",           {"protein": 13.0, "fedt":  0.3, "kulhydrat": 3.8, "kcal":  70}),
     ("græsk yoghurt",   {"protein": 10.0, "fedt":  0.4, "kulhydrat": 3.8, "kcal":  59}),
     ("yoghurt",         {"protein":  5.0, "fedt":  3.0, "kulhydrat": 5.0, "kcal":  65}),
+    # Skal stå før "æg": hvider og blommer har helt andre tal end hele æg
+    ("æggehvide",       {"protein": 11.0, "fedt":  0.2, "kulhydrat": 0.7, "kcal":  48}),
+    ("æggeblomme",      {"protein": 16.0, "fedt": 29.0, "kulhydrat": 0.6, "kcal": 320}),
     ("æg",              {"protein": 13.0, "fedt": 11.0, "kulhydrat": 1.0, "kcal": 155}),
     # Smøre-/smelteost har langt mindre protein end fast ost
     ("hvid ost",        {"protein": 16.0, "fedt": 24.0, "kulhydrat": 1.0, "kcal": 285}),
@@ -367,6 +370,8 @@ KATEGORI_MAP: dict[str, tuple[str, str]] = {
     "græsk yoghurt":  ("Mejeri", "Skyr & Yoghurt"),
     "yoghurt":        ("Mejeri", "Skyr & Yoghurt"),
     "æg":             ("Mejeri", "Æg"),
+    "æggehvide":      ("Mejeri", "Æg"),
+    "æggeblomme":     ("Mejeri", "Æg"),
     "hvid ost":       ("Mejeri", "Ost & Quark"),
     "salatost":       ("Mejeri", "Ost & Quark"),
     "feta":           ("Mejeri", "Ost & Quark"),
