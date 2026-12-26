@@ -16,8 +16,12 @@ Repoet bygger siden https://kielcode.github.io/billig-protein/, som sammenligner
 - Vis tydeligt, når tal er estimater, især for tilbudsvarer fra eTilbudsavis.
 - Undgå generaliserede påstande som "det perfekte produkt". Skriv forklaringer som betingelser: "hvis du vil have X, er A godt; hvis du vil have Y, er B bedre".
 
-## Forsiden (under arbejde)
-- Hero-kortet med én "billigst"-vare skal væk. Erstat det med flere linser (pris pr. protein, protein pr. kalorie, proteinkvalitet, evt. klima på kategoriniveau), og lad læseren vælge vægtene.
+## Forsiden
+- Forsiden kårer ikke én vare. Læseren vægter fire hensyn med skydere (0–3): pris pr. 100 g protein, protein pr. 100 kcal, proteinkvalitet (PDCAAS) og klima. Klima tæller ikke med fra start, fordi tallet er det groveste.
+- Klima er et groft tal pr. kategori (CONCITO, Den Store Klimadatabase 1.2; `KLIMA_KILDE` i `build_web.py`). Pålæg, proteinprodukter og færdigretter har intet tal.
+- Kostvalget (uden svinekød, vegetarisk, vegansk) bygger kun på navn og kategori (`kost()` i `kurator.py`). Tvivlsomme varer skjules.
+- Ingen butik fremhæves. Genindfør ikke "billigst"-kort, placeringsnumre eller "Billigst"-mærker.
+- Butiksikonerne (`web/butikker/`) er butikkernes varemærker, og butikkerne er ikke spurgt.
 - Vand: Rema-tal inkluderer vand via vægten. eTilbudsavis-tal har ingen vandinfo.
 
 ## Sprog og stil
