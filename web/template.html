@@ -92,6 +92,7 @@ a{color:var(--blod)}
 .chip{display:inline-flex;align-items:center;gap:7px}
 .chip:hover,.sort select:hover{border-color:var(--ink)}
 .chip[aria-pressed="true"]{background:var(--blod);border-color:var(--blod);color:#fff}
+.sort select.valgt{border-color:var(--blod);box-shadow:inset 0 0 0 1px var(--blod)}
 .chip .cnt{background:var(--blod);color:#fff;border-radius:3px;font-size:13px;padding:0 6px}
 .sort{display:inline-flex;align-items:center;gap:8px;font-size:15px;color:var(--muted)}
 .dd{position:relative}
@@ -317,6 +318,12 @@ footer :focus-visible{outline-color:#fff}
         <button class="chip" id="butik-btn" aria-haspopup="true" aria-expanded="false">Alle butikker</button>
         <div class="dd-panel" id="butik-panel" role="menu"></div>
       </div>
+      <label class="sort"><select id="kost" aria-label="Kost">
+        <option value="0">Al slags mad</option>
+        <option value="1">Skjul svinekød</option>
+        <option value="2">Vegetarisk</option>
+        <option value="3">Vegansk</option>
+      </select></label>
       <button class="chip" data-filter="tilbud" aria-pressed="false">Kun tilbud</button>
       <button class="chip" data-filter="forarb" aria-pressed="false">Skjul forarbejdet</button>
       <button class="chip" data-filter="est" aria-pressed="false">Skjul estimater</button>
@@ -401,6 +408,8 @@ footer :focus-visible{outline-color:#fff}
   </div>
   <h3>Hvilke varer er med?</h3>
   <p>Kun varer med <strong>højt proteinindhold</strong> efter EU's definition: mindst 20 % af energien skal komme fra protein (forordning 1924/2006). For varer mærket «Estimat» bygger det på vores estimat, ikke på varens deklaration. Derfor er fx havregryn, pasta og brød ikke med som standard — de kan vises med knappen under listen.</p>
+  <h3>Svinekød, vegetarisk og vegansk</h3>
+  <p>Vi har ikke varernes ingredienslister, så valget bygger på navn og kategori. Er der tvivl, skjuler vi varen. Derfor mangler der varer, som godt kunne være med, og pølser, postej og blandet fars er skjult, medmindre de er mærket som plantebaserede. Under vegetarisk er parmesan, grana padano og gorgonzola skjult, fordi de laves med osteløbe fra kalvemave. Andre oste kan også indeholde animalsk osteløbe. Har du allergi eller faste kostregler, så tjek altid emballagen.</p>
   <h3>Hvor kommer data fra?</h3>
   <p><strong>Webshops:</strong> priser og næringsindhold fra varedeklarationen.<br>
   <strong>Tilbudsaviser:</strong> ugens tilbud, hentet via eTilbudsavis. Tilbudsaviser oplyser ikke næringsindhold, så det er estimeret ud fra varetypen (mærket «Estimat»). Tjek altid emballagen.<br>
@@ -568,7 +577,7 @@ footer :focus-visible{outline-color:#fff}
   }
 
   // ── Tilstand ──────────────────────────────────────────────────────────────────
-  var state = { kat: "alle", q: "", butikker: [], tilbud: false, forarb: false, est: false, lavere: false, sort: "valg", v: Object.assign({}, START), vis: 50 };
+  var state = { kat: "alle", q: "", butikker: [], tilbud: false, forarb: false, est: false, kost: 0, lavere: false, sort: "valg", v: Object.assign({}, START), vis: 50 };
 
   function laesHash() {
     var h = new URLSearchParams(location.hash.slice(1));
@@ -579,6 +588,7 @@ footer :focus-visible{outline-color:#fff}
     state.forarb = h.get("f") === "1";
     state.lavere = h.get("l") === "1";
     state.est = h.get("e") === "1";
+    if (/^[1-3]$/.test(h.get("d") || "")) state.kost = +h.get("d");
     var w = h.get("v") || "";
     if (/^[0-3]{4}$/.test(w)) LINSER.forEach(function (l, i) { state.v[l.key] = +w[i]; });
     var s = h.get("s");
@@ -596,6 +606,7 @@ footer :focus-visible{outline-color:#fff}
     if (state.forarb) h.set("f", "1");
     if (state.lavere) h.set("l", "1");
     if (state.est) h.set("e", "1");
+    if (state.kost) h.set("d", state.kost);
     var w = LINSER.map(function (l) { return state.v[l.key]; }).join("");
     if (w !== LINSER.map(function (l) { return START[l.key]; }).join("")) h.set("v", w);
     if (state.sort !== "valg") h.set("s", state.sort);
@@ -611,6 +622,7 @@ footer :focus-visible{outline-color:#fff}
     if (state.tilbud && !p.slut) return false;
     if (state.forarb && p.forarb) return false;
     if (state.est && p.est) return false;
+    if ((p.kost || 0) < state.kost) return false;
     if (state.q) {
       var ord = norm(state.q).split(/\s+/);
       for (var i = 0; i < ord.length; i++) if (ord[i] && p._s.indexOf(ord[i]) < 0) return false;
@@ -742,9 +754,9 @@ footer :focus-visible{outline-color:#fff}
     $("vis-flere").hidden = liste.length <= state.vis;
     $("vis-flere").textContent = "Vis flere (" + (liste.length - state.vis) + " tilbage)";
 
-    var filtre = state.q || state.butikker.length || state.tilbud || state.forarb || state.est || state.kat !== "alle";
+    var filtre = state.q || state.butikker.length || state.tilbud || state.forarb || state.est || state.kost || state.kat !== "alle";
     $("info").innerHTML = "<span>" + liste.length + (liste.length === 1 ? " vare" : " varer") +
-      ". Jo længere streg, jo lavere pris, færre kalorier, højere kvalitet og lavere klimaaftryk.</span>" +
+      ". Jo længere streg, jo lavere pris, færre kalorier, højere kvalitet og lavere klimaaftryk." + (state.kost ? " Kost er vurderet ud fra varens navn. Tjek ingredienslisten." : "") + "</span>" +
       (filtre ? '<button class="link" id="nulstil2">Nulstil filtre</button>' : "");
 
     var lavere = ALLE.filter(function (p) { return !p.hoj && matcher(p, true, false); }).length;
@@ -757,6 +769,8 @@ footer :focus-visible{outline-color:#fff}
       ? (state.butikker.length === 1 ? esc(state.butikker[0]) : "Butikker") + ' <span class="cnt">' + state.butikker.length + "</span>" + svg("pil")
       : "Alle butikker" + svg("pil");
     $("sort").value = state.sort;
+    $("kost").value = String(state.kost);
+    $("kost").classList.toggle("valgt", state.kost > 0);
     opdaterLinser();
     opdaterSvar(liste);
     skrivHash();
@@ -866,7 +880,7 @@ footer :focus-visible{outline-color:#fff}
   function lukModal() { $("modal").classList.remove("open"); $("modal-bg").classList.remove("open"); }
 
   // ── Hændelser ───────────────────────────────────────────────────────────────────
-  function nulstil() { state.kat = "alle"; state.q = ""; state.butikker = []; state.tilbud = false; state.forarb = false; state.est = false; state.vis = 50; $("sog").value = ""; render(); }
+  function nulstil() { state.kat = "alle"; state.q = ""; state.butikker = []; state.tilbud = false; state.forarb = false; state.est = false; state.kost = 0; state.vis = 50; $("sog").value = ""; render(); }
 
   // Billeder der ikke kan hentes, erstattes af varens ikon ("error" bobler ikke, derfor capture)
   document.addEventListener("error", function (e) {
@@ -918,6 +932,7 @@ footer :focus-visible{outline-color:#fff}
   });
   var tmr;
   $("sog").addEventListener("input", function (e) { clearTimeout(tmr); tmr = setTimeout(function () { state.q = e.target.value; state.vis = 50; render(); }, 120); });
+  $("kost").addEventListener("change", function (e) { state.kost = +e.target.value; state.vis = 50; render(); });
   $("sort").addEventListener("change", function (e) { state.sort = e.target.value; render(); });
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape") { lukModal(); lukVare(); $("butik-dd").classList.remove("open"); }
