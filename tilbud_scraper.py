@@ -525,6 +525,27 @@ def ekstraher_vaegt(tekst: str) -> float | None:
     return None
 
 
+def find_maengde(offer: dict, tekst: str) -> tuple[float | None, float | None]:
+    """
+    Mængden fra teksten, kontrolleret mod tilbuddets egen mængdeangivelse.
+    Gælder et tilbud flere varer med hver sin vægt ("Gris: 500-550 g. Okse: 400-450 g"),
+    finder teksten kun den første. Så bruger vi avisens mindste mængde.
+    """
+    min_g, max_g = ekstraher_vaegt_interval(tekst)
+    q     = offer.get("quantity") or {}
+    enhed = (q.get("unit") or {}).get("si") or {}
+    stoer = q.get("size") or {}
+    if not min_g or enhed.get("symbol") != "kg" or not stoer.get("from"):
+        return min_g, max_g
+    f = (enhed.get("factor") or 0) * 1000 * ((q.get("pieces") or {}).get("from") or 1)
+    avis_min = round(stoer["from"] * f, 1)
+    avis_max = round((stoer.get("to") or stoer["from"]) * f, 1)
+    # Er forskellen meget stor, er det mere sandsynligt avisens tal, der er forkert
+    if 0.4 * min_g <= avis_min < 0.98 * min_g:
+        return avis_min, avis_max if avis_max > avis_min else None
+    return min_g, max_g
+
+
 def produkt_id(offer_id: str, butik: str) -> int:
     """
     Genererer et unikt integer produkt-ID fra offer-ID og butiknavn.
@@ -595,7 +616,7 @@ def parse_tilbud(offer: dict, matched_query: str) -> dict | None:
 
     # Vægt — krævet for at beregne pris/g protein
     fuld_tekst = f"{heading} {description}"
-    min_g, max_g = ekstraher_vaegt_interval(fuld_tekst)
+    min_g, max_g = find_maengde(offer, fuld_tekst)
     vaegt_g = min_g  # brug minimum (konservativt ved intervaller)
     vaegt_variabel = max_g is not None and max_g != min_g
     if vaegt_g is None or vaegt_g <= 0:
@@ -678,7 +699,7 @@ def parse_eller_tilbud(offer: dict, matched_query: str) -> list[dict]:
 
     # Minimum-vægt fra interval
     fuld_tekst = f"{heading} {desc}"
-    min_g, max_g = ekstraher_vaegt_interval(fuld_tekst)
+    min_g, max_g = find_maengde(offer, fuld_tekst)
     if min_g is None or min_g <= 0:
         return []
 
