@@ -1,15 +1,15 @@
 {
-  "tidspunkt": "2026-12-26T15:14:41+00:00",
+  "tidspunkt": "2026-12-26T15:23:33+00:00",
   "kilder": {
     "rema": {
       "ok": true,
       "antal": 2414,
-      "sekunder": 17
+      "sekunder": 9
     },
     "etilbudsavis": {
       "ok": true,
       "antal": 401,
-      "sekunder": 22
+      "sekunder": 26
     }
   },
   "side": {
