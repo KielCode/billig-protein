@@ -1,0 +1,6 @@
+# Direkte afhængigheder. Ret her, og dan derefter requirements.txt igen med:
+#   pip install pip-tools
+#   pip-compile --generate-hashes --strip-extras --output-file=requirements.txt requirements.in
+requests==2.34.2
+python-dotenv==1.2.5
+# anthropic  # kun til claude_analyst.py (lokal ugerapport)
