@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="__CSP__">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Billig Protein: sammenlign protein efter det, du lægger vægt på</title>
-<meta name="description" content="Sammenlign proteinrige varer i Rema 1000 og ugens tilbud fra andre supermarkeder på pris, kalorier, proteinkvalitet og klima. Du bestemmer selv, hvad der tæller.">
+<meta name="description" content="Sammenlign proteinrige varer fra danske supermarkeder på pris, kalorier, proteinkvalitet og klima. Du bestemmer selv, hvad der tæller.">
 <meta property="og:title" content="Billig Protein">
 <meta property="og:description" content="Sammenlign protein på pris, kalorier, kvalitet og klima. Du bestemmer selv, hvad der tæller.">
 <meta property="og:type" content="website">
@@ -62,7 +62,6 @@ a{color:var(--blod)}
 .linse output{font-size:15px;font-weight:650;color:var(--roed);white-space:nowrap}
 .linse input{width:100%;height:32px;margin:6px 0 4px;accent-color:var(--roed);cursor:pointer}
 .linse p{margin:0 0 8px;font-size:14.5px;line-height:1.4}
-.linse .overser{color:var(--muted)}
 .linse .link{align-self:flex-start;margin-top:auto;font-size:14.5px;min-height:28px}
 .linse.fra output{color:var(--muted)}
 .svar{border-top:2px solid var(--ink);margin-top:20px;padding-top:14px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px 32px}
@@ -247,7 +246,6 @@ footer :focus-visible{outline-color:#fff}
   .linse:first-child{border-top:0;padding-top:0}
   .linse input{margin:0 0 2px}
   .linse p{display:inline;font-size:14px}
-  .linse p+p::before{content:" "}
   .linse{display:block}
   .linse .link{display:block}
   .svar{flex-direction:column;margin-top:12px}
@@ -340,7 +338,7 @@ footer :focus-visible{outline-color:#fff}
 
   <section class="afsnit">
     <h2>Eksempler</h2>
-    <p>Her tæller kun ét punkt ad gangen. Så kan du se, hvor forskelligt det falder ud. Vi viser højst én vare fra hver kategori. Står varer lige, kommer den med lavest proteinpris først.</p>
+    <p>Her tæller kun ét punkt ad gangen. Så kan du se, hvor forskelligt det falder ud. På hvert punkt viser vi højst én vare fra hver kategori og hver butik. Står varer lige, kommer den med lavest proteinpris først.</p>
     <div class="eks" id="eks"></div>
   </section>
 
@@ -351,13 +349,13 @@ footer :focus-visible{outline-color:#fff}
       <div><h3>Proteinkvalitet</h3><p>PDCAAS går fra 0 til 1 og siger, hvor godt en vares protein dækker kroppens behov. En lav score er mindre vigtig, hvis du spiser varieret, for linser og korn supplerer hinanden. Scorerne er vores egne skøn ud fra varetypen.</p></div>
       <div><h3>Estimater</h3><p>Tilbudsaviser oplyser ikke næringsindhold. Varer mærket «Estimat» har derfor typiske tal for den slags vare, og den rigtige vare kan ligge højere eller lavere. Du kan skjule dem over listen.</p></div>
     </div>
-    <p style="margin-top:22px">Fra Rema 1000 er hele webshoppens sortiment med. Fra de øvrige butikker er det kun ugens tilbud. Listen viser derfor ikke, hvilken butik der generelt er billigst. <button class="link" data-modal="metode">Sådan regner vi</button></p>
+    <p style="margin-top:22px">Nogle butikker er med hele deres sortiment, andre kun med ugens tilbud. Antallet af varer siger derfor ikke noget om, hvilken butik der er billigst. <button class="link" data-modal="metode">Sådan regner vi</button></p>
   </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <p><strong>Billig Protein</strong> opdateres automatisk hver morgen med priser fra Rema 1000 og tilbudsaviser fra eTilbudsavis.</p>
+    <p><strong>Billig Protein</strong> opdateres automatisk hver morgen med priser fra butikkernes webshops og tilbudsaviser.</p>
     <p>Rækkefølgen er beregnet ud fra de punkter, du vælger. Ingen butikker betaler for placering. Priser og næringsindhold er vejledende, og siden udgør ikke ernæringsrådgivning.</p>
     <div class="links">
       <button class="link" data-modal="metode">Sådan regner vi</button>
@@ -404,8 +402,8 @@ footer :focus-visible{outline-color:#fff}
   <h3>Hvilke varer er med?</h3>
   <p>Kun varer med <strong>højt proteinindhold</strong> efter EU's definition: mindst 20 % af energien skal komme fra protein (forordning 1924/2006). For varer mærket «Estimat» bygger det på vores estimat, ikke på varens deklaration. Derfor er fx havregryn, pasta og brød ikke med som standard — de kan vises med knappen under listen.</p>
   <h3>Hvor kommer data fra?</h3>
-  <p><strong>Rema 1000:</strong> priser og næringsindhold fra varedeklarationen i Remas webshop.<br>
-  <strong>Øvrige butikker:</strong> ugens tilbud fra eTilbudsavis. Tilbudsaviser oplyser ikke næringsindhold, så det er estimeret ud fra varetypen (mærket «Estimat»). Tjek altid emballagen.<br>
+  <p><strong>Webshops:</strong> priser og næringsindhold fra varedeklarationen.<br>
+  <strong>Tilbudsaviser:</strong> ugens tilbud, hentet via eTilbudsavis. Tilbudsaviser oplyser ikke næringsindhold, så det er estimeret ud fra varetypen (mærket «Estimat»). Tjek altid emballagen.<br>
   <strong>Klima:</strong> CONCITO (2024): Den Store Klimadatabase, version 1.2. Omregningen til protein og kategorier er vores.</p>
   <p>Siden opdateres automatisk hver morgen. Udløbne tilbud fjernes. Nogle tilbudspriser kan kræve medlemskab eller butikkens app — det fremgår ikke af vores data.</p>
   <h3>Uafhængighed</h3>
@@ -421,11 +419,11 @@ footer :focus-visible{outline-color:#fff}
   <h3>Ikke ernæringsrådgivning</h3>
   <p>Billig Protein er et prissammenligningsværktøj og udgør ikke ernærings- eller sundhedsrådgivning. En varieret kost anbefales. Kontakt en læge eller klinisk diætist ved særlige behov.</p>
   <h3>Dine oplysninger</h3>
-  <p>Siden sætter ingen cookies og bruger ingen statistikværktøjer. Den hostes på GitHub Pages, og produktbillederne hentes direkte fra Remas og Tjeks servere. De modtager derfor din IP-adresse.</p>
+  <p>Siden sætter ingen cookies og bruger ingen statistikværktøjer. Den hostes på GitHub Pages, og produktbillederne hentes direkte fra butikkernes og Tjeks servere. De modtager derfor din IP-adresse.</p>
   <h3>Fejl og indsigelser</h3>
   <p>Har du fundet en fejl, eller vil du have en vare eller et billede fjernet? Opret en sag på <a href="https://github.com/KielCode/billig-protein/issues" target="_blank" rel="noopener">GitHub</a>.</p>
   <h3>Datakilder og tilknytning</h3>
-  <p>Data stammer fra offentligt tilgængelige kilder. Billig Protein er ikke tilknyttet, godkendt af eller forbundet med Rema 1000, eTilbudsavis eller de øvrige nævnte butikker. Varemærker tilhører deres respektive ejere.</p>
+  <p>Data stammer fra offentligt tilgængelige kilder. Billig Protein er ikke tilknyttet, godkendt af eller forbundet med eTilbudsavis eller nogen af de nævnte butikker. Varemærker tilhører deres respektive ejere.</p>
 </template>
 
 <script id="data" type="application/json">__DATA__</script>
@@ -513,17 +511,17 @@ footer :focus-visible{outline-color:#fff}
   var KLIMA = DATA.klima || {};
   var LINSER = [
     { key: "pris", navn: "Pris", bestemt: "prisen", kol: "Pris", enhed: "kr / 100 g protein", lav: true,
-      maaler: "Hvad 100 g protein koster.", overser: "Hvor mange kalorier der følger med, og hvor god kvaliteten er.",
+      oensk: "Lav pris", maaler: "Kroner for 100 g protein.",
       v: function (p) { return p.raa; }, vis: function (p) { return (p.est ? "~" : "") + etiketPris(p.raa); }, tekst: function (p) { return (p.est ? "ca. " : "") + krFast(p.raa) + " for 100 g protein"; } },
     { key: "kcal", navn: "Kalorier", bestemt: "kalorierne", kol: "Kalorier", enhed: "g protein / 100 kcal", lav: false,
-      maaler: "Hvor meget protein du får for 100 kcal.", overser: "Prisen. Og at fedt og kulhydrat også kan være noget, du har brug for.",
+      oensk: "Få kalorier", maaler: "Kalorier i forhold til proteinet.",
       v: function (p) { return p.kcal ? Math.min(25, p.prot / p.kcal * 100) : null; }, vis: function (p) { var v = this.v(p); return v == null ? "–" : (p.est ? "~" : "") + tal(v, 1) + " g"; },
       tekst: function (p) { var v = this.v(p); return v == null ? "intet tal" : (p.est ? "ca. " : "") + tal(v, 1) + " g protein pr. 100 kcal"; } },
     { key: "kval", navn: "Proteinkvalitet", bestemt: "proteinkvaliteten", kol: "Kvalitet", enhed: "PDCAAS, 0–1", lav: false,
-      maaler: "Hvor godt kroppen kan bruge proteinet (PDCAAS).", overser: "At fx linser og korn supplerer hinanden, når du spiser varieret.",
+      oensk: "Høj kvalitet", maaler: "Hvor godt kroppen kan bruge proteinet (PDCAAS).",
       v: function (p) { return p.pdcaas; }, vis: function (p) { return tal(p.pdcaas, 2); }, tekst: function (p) { return "PDCAAS " + tal(p.pdcaas, 2); } },
     { key: "klima", navn: "Klima", bestemt: "klimaet", kol: "Klima", enhed: "kg CO₂e / 100 g protein", lav: true,
-      maaler: "Cirka hvor meget CO₂e der følger med 100 g protein.", overser: "Forskelle mellem varer af samme slags. Tallet gælder hele kategorien.",
+      oensk: "Lavt klimaaftryk", maaler: "Typisk CO₂e for 100 g protein i varens kategori. Kilde: <a href='https://concito.dk/denstoreklimadatabase' target='_blank' rel='noopener'>CONCITO</a>.",
       v: function (p) { return KLIMA[p.kat] ? KLIMA[p.kat].tal : null; }, vis: function (p) { var v = this.v(p); return v == null ? "–" : "ca. " + klimaTal(v); },
       tekst: function (p) { var v = this.v(p); return v == null ? "intet tal for kategorien" : "ca. " + klimaTal(v) + " kg CO₂e pr. 100 g protein"; } }
   ];
@@ -653,9 +651,9 @@ footer :focus-visible{outline-color:#fff}
   // Skyderne tegnes én gang; bagefter opdateres kun tekst og værdier, så man kan trække uden afbrydelser
   function tegnLinser() {
     $("linser").innerHTML = LINSER.map(function (l) {
-      return '<div class="linse" data-linse="' + l.key + '"><div class="linse-top"><label for="v-' + l.key + '">' + l.navn + '</label><output for="v-' + l.key + '"></output></div>' +
+      return '<div class="linse" data-linse="' + l.key + '"><div class="linse-top"><label for="v-' + l.key + '">' + l.oensk + '</label><output for="v-' + l.key + '"></output></div>' +
         '<input type="range" min="0" max="3" step="1" id="v-' + l.key + '" data-vaegt="' + l.key + '">' +
-        "<p>" + l.maaler + '</p><p class="overser">Siger ikke: ' + l.overser.charAt(0).toLowerCase() + l.overser.slice(1) + "</p>" +
+        "<p>" + l.maaler + "</p>" +
         '<button class="link" data-kun="' + l.key + '">Se kun på ' + l.bestemt + "</button></div>";
     }).join("");
   }
@@ -718,7 +716,7 @@ footer :focus-visible{outline-color:#fff}
     var alle = ALLE.filter(function (p) { return aktiv(p) && p.hoj && !(p.start && p.start > DAG); });
     $("eks").innerHTML = LINSER.map(function (l) {
       var set = {}, ud = [];
-      alle.slice().sort(efterLinse(l)).some(function (p) { if (!set[p.kat]) { set[p.kat] = 1; ud.push(p); } return ud.length === 3; });
+      alle.slice().sort(efterLinse(l)).some(function (p) { if (!set[p.kat] && !set[p.butik]) { set[p.kat] = set[p.butik] = 1; ud.push(p); } return ud.length === 3; });
       return "<div><h3>Kun " + l.bestemt + "</h3><ul>" + ud.map(function (p) {
         return '<li><button data-id="' + esc(p.id) + '"><b>' + esc(p.navn) + "</b><span>" + esc(p.butik) + ", " + l.tekst(p) + (p.est ? " (estimat)" : "") + "</span></button></li>";
       }).join("") + "</ul></div>";
@@ -746,7 +744,7 @@ footer :focus-visible{outline-color:#fff}
 
     var filtre = state.q || state.butikker.length || state.tilbud || state.forarb || state.est || state.kat !== "alle";
     $("info").innerHTML = "<span>" + liste.length + (liste.length === 1 ? " vare" : " varer") +
-      ". Længere streg betyder, at varen ligger bedre på det punkt.</span>" +
+      ". Jo længere streg, jo lavere pris, færre kalorier, højere kvalitet og lavere klimaaftryk.</span>" +
       (filtre ? '<button class="link" id="nulstil2">Nulstil filtre</button>' : "");
 
     var lavere = ALLE.filter(function (p) { return !p.hoj && matcher(p, true, false); }).length;
@@ -767,7 +765,7 @@ footer :focus-visible{outline-color:#fff}
   function renderButikPanel() {
     var antal = {};
     ALLE.forEach(function (p) { if (aktiv(p) && (state.lavere || p.hoj)) antal[p.butik] = (antal[p.butik] || 0) + 1; });
-    var navne = Object.keys(antal).sort(function (a, b) { return antal[b] - antal[a]; });
+    var navne = Object.keys(antal).sort(function (a, b) { return a.localeCompare(b, "da"); });
     $("butik-panel").innerHTML = navne.map(function (b) {
       return '<label><input type="checkbox" value="' + esc(b) + '"' + (state.butikker.indexOf(b) >= 0 ? " checked" : "") + ">" + butikTag(b) + '<span class="n">' + antal[b] + "</span></label>";
     }).join("") + '<div class="dd-actions"><button class="link" id="butik-ryd">Vis alle</button><button class="link" id="butik-luk">Færdig</button></div>';
