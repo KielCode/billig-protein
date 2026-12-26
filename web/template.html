@@ -462,13 +462,15 @@ footer :focus-visible{outline-color:#fff}
   function kr(v) { return tal(v, v >= 100 ? 0 : 2) + " kr"; }
   function krFast(v) { return tal(v, 2) + " kr"; }
   function gTxt(g) { return g >= 1000 ? (g / 1000).toLocaleString("da-DK", { maximumFractionDigits: 2 }) + " kg" : Math.round(g) + " g"; }
+  // Kun æg med skal tælles i stk. — hvider, blommer og flydende æg sælges efter vægt
+  function heleAeg(p) { return p.kat === "aeg" && !/hvide|blomme|helæg|pasteur/i.test(p.navn); }
   function vaegtTxt(p) {
-    if (p.kat === "aeg") return Math.max(1, Math.round(p.vaegt / 60)) + " stk.";
+    if (heleAeg(p)) return Math.max(1, Math.round(p.vaegt / 60)) + " stk.";
     if (p.vaegt_max) return gTxt(p.vaegt) + "–" + gTxt(p.vaegt_max);
     return gTxt(p.vaegt);
   }
   function enhedTxt(p) {
-    if (p.kat === "aeg") return krFast(p.pris / Math.max(1, Math.round(p.vaegt / 60))) + "/stk.";
+    if (heleAeg(p)) return krFast(p.pris / Math.max(1, Math.round(p.vaegt / 60))) + "/stk.";
     return krFast(p.pris / p.vaegt * 1000) + "/kg";
   }
   function dato(d) { var a = d.split("-"); return (+a[2]) + "/" + (+a[1]); }
