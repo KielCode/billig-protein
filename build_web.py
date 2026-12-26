@@ -19,6 +19,7 @@ import json
 import re
 from datetime import datetime, timezone
 from pathlib import Path
+from statistics import median
 
 from kurator import KATEGORIER, kurater
 
@@ -79,6 +80,37 @@ REFERENCE = [
 ]
 
 
+# Klima pr. kategori: kg CO2e pr. kg vare og g protein pr. 100 g for almindelige varer.
+# Kilde: CONCITO (2024): Den Store Klimadatabase, version 1.2 (tal for Danmark, hentet 26-12-2026).
+# Pålæg, proteinprodukter og færdigretter er for blandede til ét tal og er derfor ikke med.
+KLIMA_KILDE = {
+    "kylling": [("Kylling, hel", 3.27, 18.0), ("Kylling, bryst, rå", 5.20, 21.5), ("Kylling, lår, rå", 1.88, 18.7),
+                ("Hakket kylling", 5.71, 18.0), ("Kalkun, kød, rå", 4.71, 21.3)],
+    "okse": [("Oksekød, hakket, 5-10 % fedt", 50.61, 19.5), ("Oksekød, hakket, 10-15 % fedt", 48.04, 19.4),
+             ("Oksekød, culotte", 67.82, 19.3), ("Oksekød, inderlår", 67.82, 22.3), ("Lammekød, kølle", 36.43, 17.9)],
+    "svin": [("Grisefilet", 5.53, 22.3), ("Grisekød, hakket, 5-10 % fedt", 3.67, 18.4), ("Grisekød, nakkefilet", 4.69, 17.4),
+             ("Grisemørbrad", 7.32, 21.2), ("Skinke, inderlår", 4.64, 21.4)],
+    "fisk": [("Laks, opdræt, rå", 2.09, 15.8), ("Torsk, filet, rå", 2.81, 17.6), ("Tun i vand, konserves", 4.03, 23.9),
+             ("Makrel, rå", 1.98, 17.8), ("Rejer, kogt, dybfrost", 8.40, 15.3)],
+    "aeg": [("Æg, skrabehøns, rå", 0.97, 12.3)],
+    "mejeri": [("Skyr, 0,2 % fedt", 1.03, 10.8), ("Hytteost 20+", 1.60, 13.0), ("Letmælk", 0.45, 3.4),
+               ("Sødmælk", 0.50, 3.4), ("Yoghurt naturel", 0.73, 3.7)],
+    "ost": [("Danbo 45+", 5.41, 23.2), ("Mozzarella 30+", 5.41, 28.3), ("Parmesan 32+", 5.41, 32.9),
+            ("Feta 40+", 1.60, 19.0), ("Brie 45+", 1.60, 20.3)],
+    "plante": [("Røde linser, tørrede", 3.08, 20.0), ("Kikærter, tørrede", 3.60, 20.4), ("Kidneybønner", 1.17, 5.0),
+               ("Tofu", 2.09, 7.8), ("Plantefars, ærtebaseret", 0.88, 18.0)],
+}
+
+
+def klima() -> dict:
+    """Kg CO2e pr. 100 g protein: midterværdi, laveste og højeste for hver kategori."""
+    ud = {}
+    for kat, varer in KLIMA_KILDE.items():
+        v = [co2 / protein * 10 for _, co2, protein in varer]
+        ud[kat] = {"tal": round(median(v), 1), "min": round(min(v), 1), "max": round(max(v), 1)}
+    return ud
+
+
 def logoer() -> dict:
     """Butikkernes egne ikoner som data-URI. Butikker uden ikon vises kun med navn."""
     return {navn: "data:image/png;base64," + base64.b64encode((LOGO_MAPPE / f"{fil}.png").read_bytes()).decode()
@@ -120,6 +152,7 @@ def byg(input_file: Path = INPUT_FILE, out: Path = STANDARD_OUT, meta_ekstra: di
         "meta": meta,
         "kategorier": KATEGORIER,
         "logoer": logoer(),
+        "klima": klima(),
         "produkter": produkter,
         "reference": [
             {"gruppe": gruppe, "rows": [

@@ -161,6 +161,8 @@ def find_kategori(p: dict) -> str:
 
     if sub in PAALAEG_SUB:
         return "paalaeg"
+    if sub == "kosttilskud":  # skal stå før ost-tjekket, for "kosttilskud" indeholder "ost"
+        return "protein"
     if "protein" in n and (sub in {"kosttilskud", "chokolade m.v.", "chips og snacks"}
                            or any(k in n for k in ("pulver", "bar", "whey", "chips", "shake"))):
         return "protein"

@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="__CSP__">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Billig Protein: hvor får du mest protein for pengene?</title>
-<meta name="description" content="Dagligt opdateret sammenligning af proteinpriser: Rema 1000s sortiment og ugens tilbud fra Netto, Lidl, føtex, Bilka og flere. Se hvad 100 g protein koster — justeret for proteinkvalitet.">
+<title>Billig Protein: sammenlign protein efter det, du lægger vægt på</title>
+<meta name="description" content="Sammenlign proteinrige varer i Rema 1000 og ugens tilbud fra andre supermarkeder på pris, kalorier, proteinkvalitet og klima. Du bestemmer selv, hvad der tæller.">
 <meta property="og:title" content="Billig Protein">
-<meta property="og:description" content="Hvor får du mest protein for pengene i danske supermarkeder? Opdateres hver morgen.">
+<meta property="og:description" content="Sammenlign protein på pris, kalorier, kvalitet og klima. Du bestemmer selv, hvad der tæller.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#f7c4bd">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%23c8141e'/%3E%3Cpath d='M10 22 L21 31 L10 40 M21 31 L32 22 L43 31 L54 22' stroke='white' stroke-width='5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M43 31 V46' stroke='white' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
@@ -44,25 +44,31 @@ a{color:var(--blod)}
 
 /* Hero */
 .hero-felt{margin-top:-1px}
-.hero{display:grid;grid-template-columns:minmax(0,1fr) 372px;gap:56px;align-items:center;padding-top:28px;padding-bottom:44px}
-.hero h1{font-size:clamp(38px,5.6vw,68px);line-height:.96;font-weight:800;font-stretch:72%;letter-spacing:-.01em;word-spacing:.08em;margin:0 0 20px;text-wrap:balance}
-.hero p+p{margin-top:12px}
-.hero small{font-size:14px;line-height:1.45;display:block}
-.hero p{margin:0;max-width:56ch;font-size:17px}
+.hero{padding-top:26px;padding-bottom:40px}
+.hero-tekst{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px 56px;align-items:end;margin-bottom:26px}
+.hero h1{font-size:clamp(38px,5.4vw,66px);line-height:1.02;font-weight:800;font-stretch:72%;letter-spacing:-.01em;word-spacing:.08em;margin:0;text-wrap:balance}
+.hero-tekst p{margin:0;max-width:56ch;font-size:17px}
 .link{background:none;border:0;padding:0;color:var(--blod);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 .link:hover{text-decoration-thickness:2px}
 
-/* Hyldeetiketten */
-.etiket{display:grid;grid-template-columns:104px minmax(0,1fr);gap:0 16px;width:100%;text-align:left;background:#fff;color:var(--ink);border:0;border-radius:3px;padding:16px 18px 14px;transform:rotate(-1.5deg);transition:transform .15s}
-.etiket:hover{transform:none}
-.etiket[hidden]{display:none}
-.etiket .thumb{width:104px;height:104px;font-size:48px}
-.etiket .over{font-size:14px;color:var(--muted)}
-.etiket .vare{font-weight:700;font-size:19px;line-height:1.2;margin:2px 0 4px;overflow-wrap:anywhere}
-.etiket .hos{display:flex;flex-wrap:wrap;align-items:center;gap:3px 10px;font-size:14px;color:var(--ink2)}
-.etiket .bund{grid-column:1/-1;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;border-top:2px solid var(--ink);margin-top:14px;padding-top:12px}
-.etiket .bund>span:first-child{font-size:14px;line-height:1.3;color:var(--ink2)}
-.etiket .pris{font-size:76px;line-height:.8;color:var(--roed)}
+/* Hensyn: én hylde med fire skydere */
+.hylde{background:#fff;color:var(--ink);border-radius:3px;padding:22px 24px 20px}
+.linser{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.linse{padding:0 22px;border-left:1px solid var(--line);display:flex;flex-direction:column}
+.linse:first-child{padding-left:0;border-left:0}
+.linse:last-child{padding-right:0}
+.linse-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.linse label{font-weight:800;font-stretch:80%;font-size:23px;line-height:1.1}
+.linse output{font-size:15px;font-weight:650;color:var(--roed);white-space:nowrap}
+.linse input{width:100%;height:32px;margin:6px 0 4px;accent-color:var(--roed);cursor:pointer}
+.linse p{margin:0 0 8px;font-size:14.5px;line-height:1.4}
+.linse .overser{color:var(--muted)}
+.linse .link{align-self:flex-start;margin-top:auto;font-size:14.5px;min-height:28px}
+.linse.fra output{color:var(--muted)}
+.svar{border-top:2px solid var(--ink);margin-top:20px;padding-top:14px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px 32px}
+.svar p{margin:0 0 4px;font-size:16px;max-width:78ch}
+.svar .link{font-size:15px;white-space:nowrap}
+.svar p .link{font-size:inherit;white-space:normal;font-weight:650;text-align:left}
 
 /* Kategorier */
 .cats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0 20px;margin:28px 0 14px}
@@ -102,13 +108,11 @@ a{color:var(--blod)}
 
 /* Liste */
 .liste{border-top:2px solid var(--ink)}
-.row,.head{display:grid;grid-template-columns:28px 64px minmax(0,1fr) 92px 108px 74px 132px;align-items:center;gap:14px;padding:12px 0}
+.row,.head{display:grid;grid-template-columns:64px minmax(0,1fr) 496px;align-items:center;gap:16px;padding:12px 0}
 .head{border-bottom:1px solid var(--line);font-size:14px;color:var(--muted);padding:9px 0}
-.head .r{text-align:right}
 .row{border-bottom:1px solid var(--line);cursor:pointer}
 .row:hover .navn{text-decoration:underline;text-underline-offset:3px}
 .row:focus-visible{outline-offset:-3px}
-.rank{color:var(--muted);font-size:15px;font-variant-numeric:tabular-nums}
 .thumb{width:64px;height:64px;border-radius:3px;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:30px;color:var(--blod)}
 .thumb img{width:100%;height:100%;object-fit:contain}
 .thumb.noimg{background:var(--papir-lys)}
@@ -118,23 +122,43 @@ a{color:var(--blod)}
 .logo{max-width:40px;height:20px;object-fit:contain;border-radius:3px;flex:none}
 .tag.tilbud{color:var(--roed);font-weight:600}
 .tag.kommende{color:var(--ink2);font-weight:600}
-.tag.best{background:var(--roed);color:#fff;font-weight:700;border-radius:2px;padding:0 7px}
-.cell{text-align:right;font-size:15px;font-variant-numeric:tabular-nums}
-.cell small{color:var(--muted);font-size:13px}
-.vaerdi{text-align:right}
-.vaerdi .pris{display:block;font-size:34px;line-height:1}
-.vaerdi small{color:var(--muted);font-size:13px}
-.head + .row .pris{color:var(--roed)}
+.tag.est{color:var(--ink);border:1px solid var(--muted);border-radius:2px;padding:0 5px;font-size:13px;line-height:1.35}
+.fire{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.maal .v{display:block;font-stretch:75%;font-weight:800;font-size:25px;line-height:1.1;white-space:nowrap;font-variant-numeric:tabular-nums}
+.maal .v .pris{font-size:inherit}
+.maal .e{font-size:13px;color:var(--muted);white-space:nowrap}
+.maal .lab{display:none;font-size:13px;color:var(--muted);line-height:1.3}
+.bar{display:block;height:5px;background:var(--line);margin-top:5px}
+.bar i{display:block;height:100%;background:var(--blod)}
+.maal.fra .v{color:var(--muted);font-weight:600}
+.maal.fra .bar i{background:#a89f9e}
+.head .fra{opacity:.75}
 .dots{display:inline-flex;gap:3px;vertical-align:middle}
 .dots b{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--blod)}
 .q3 b,.q2 b:nth-child(-n+2),.q1 b:first-child{background:var(--blod)}
-.sub{display:none}
 .mere{display:flex;justify-content:center;padding:24px 0 4px}
 .btn{height:48px;border-radius:4px;border:1px solid var(--ink);background:#fff;padding:0 22px;font-weight:650}
 .btn:hover{background:var(--papir-lys)}
 .btn[hidden]{display:none}
 .lavere{margin:18px 0 0;text-align:center;font-size:15px;color:var(--muted)}
 .tom{padding:48px 20px;text-align:center;color:var(--muted)}
+
+/* Forklaringer og eksempler */
+.afsnit{margin-top:60px}
+.afsnit h2{font-size:34px;line-height:1.05;font-weight:800;font-stretch:76%;margin:0 0 8px;color:var(--blod)}
+.afsnit>p{margin:0 0 20px;max-width:68ch}
+.eks,.tre{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 28px}
+.tre{grid-template-columns:repeat(3,minmax(0,1fr))}
+.eks>div,.tre>div{border-top:2px solid var(--ink);padding-top:10px}
+.eks h3,.tre h3{margin:0 0 6px;font-size:17px}
+.eks ul{list-style:none;margin:0;padding:0}
+.eks li{border-top:1px solid var(--line)}
+.eks li:first-child{border-top:0}
+.eks li button{width:100%;background:none;border:0;padding:9px 0;text-align:left;line-height:1.3}
+.eks li button:hover b{text-decoration:underline;text-underline-offset:3px}
+.eks li b{display:block;font-weight:650;overflow-wrap:anywhere}
+.eks li span{font-size:14px;color:var(--muted)}
+.tre p{margin:0;font-size:15.5px;color:var(--ink2)}
 
 /* Footer */
 footer{margin-top:64px;background:var(--blod);color:#fbe3df;padding:36px 0 48px;font-size:15px}
@@ -158,6 +182,11 @@ footer :focus-visible{outline-color:#fff}
 .s-pris{display:flex;align-items:baseline;gap:12px;margin:12px 0 4px;flex-wrap:wrap}
 .s-pris strong{font-size:22px}
 .s-pris span{color:var(--muted)}
+.stilling{list-style:none;margin:6px 0 0;padding:0}
+.stilling li{border-top:1px solid var(--line);padding:10px 0;font-size:15px}
+.stilling .l{display:flex;justify-content:space-between;gap:12px}
+.stilling .l b{font-weight:650;white-space:nowrap}
+.stilling small{display:block;font-size:14px;color:var(--muted);margin-top:4px}
 .result{background:var(--papir);color:var(--blod);border-radius:3px;padding:20px 18px 14px;margin:18px 0}
 .result .big{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
 .result .big .pris{font-size:64px;line-height:.8}
@@ -198,19 +227,30 @@ footer :focus-visible{outline-color:#fff}
 .levels div{display:flex;gap:12px;align-items:center;font-size:15px;color:var(--ink2)}
 
 @media (max-width:1000px){
-  .hero{grid-template-columns:minmax(0,1fr) 320px;gap:32px}
+  .linser{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 0}
+  .linse:nth-child(odd){padding-left:0;border-left:0}
+  .linse:nth-child(even){padding-right:0}
+  .row,.head{grid-template-columns:64px minmax(0,1fr) 400px}
+  .eks{grid-template-columns:repeat(2,minmax(0,1fr))}
   .cats{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
 @media (max-width:760px){
   .wrap{padding:0 16px}
   .top-inner{height:58px}
   .fresh{font-size:13px}
-  .hero{grid-template-columns:minmax(0,1fr);gap:24px;padding-top:14px;padding-bottom:30px}
-  .hero h1{font-size:clamp(38px,11.5vw,56px);margin-bottom:14px}
-  .hero p{font-size:16px}
-  .etiket{max-width:400px;grid-template-columns:76px minmax(0,1fr);padding:14px}
-  .etiket .thumb{width:76px;height:76px}
-  .etiket .pris{font-size:60px}
+  .hero{padding-top:14px;padding-bottom:22px}
+  .hero-tekst{grid-template-columns:minmax(0,1fr);gap:12px;margin-bottom:18px}
+  .hero-tekst p{font-size:16px}
+  .hylde{margin:0 -6px;padding:18px 16px 14px}
+  .linser{grid-template-columns:minmax(0,1fr);gap:0}
+  .linse,.linse:last-child{padding:12px 0 8px;border-left:0;border-top:1px solid var(--line)}
+  .linse:first-child{border-top:0;padding-top:0}
+  .linse input{margin:0 0 2px}
+  .linse p{display:inline;font-size:14px}
+  .linse p+p::before{content:" "}
+  .linse{display:block}
+  .linse .link{display:block}
+  .svar{flex-direction:column;margin-top:12px}
   .cats{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x proximity;margin:18px -16px 6px;padding:0 16px;scroll-padding:16px;scrollbar-width:none}
   .cats::-webkit-scrollbar{display:none}
   .cat{flex:0 0 154px;scroll-snap-align:start}
@@ -221,13 +261,15 @@ footer :focus-visible{outline-color:#fff}
   .sort span{display:none}
   .dd-panel{position:fixed;top:auto;left:12px;right:12px;bottom:12px;max-height:60vh}
   .head{display:none}
-  .row{grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:start}
-  .rank,.cell{display:none}
+  .row{grid-template-columns:56px minmax(0,1fr);gap:10px 12px;align-items:start}
+  .fire{grid-column:1/-1;gap:12px}
+  .maal .lab{display:block}
+  .maal .v{font-size:21px}
+  .maal .e{display:none}
+  .afsnit{margin-top:44px}
+  .eks,.tre{grid-template-columns:minmax(0,1fr)}
   .thumb{width:56px;height:56px}
   .navn{font-size:16px}
-  .sub{display:flex;flex-wrap:wrap;gap:2px 12px;margin-top:4px;font-size:14px;color:var(--ink2);align-items:center}
-  .vaerdi .pris{font-size:30px}
-  .vaerdi small{display:block;max-width:76px;margin:4px 0 0 auto;line-height:1.2}
   .sheet{top:auto;width:100%;max-height:92vh;transform:translateY(100%)}
   .s-img{height:200px}
   .s-body{padding:16px 18px 28px}
@@ -251,12 +293,14 @@ footer :focus-visible{outline-color:#fff}
 
 <div class="hero-felt">
   <section class="hero wrap">
-    <div>
-    <h1>Hvor får du mest protein for pengene?</h1>
-    <p>Vi sammenligner <strong id="h-antal">–</strong> proteinrige varer fra <strong id="h-butikker">–</strong> butikker og regner ud, hvad 100 g protein koster — justeret for hvor godt kroppen kan udnytte det. <button class="link" data-modal="metode">Sådan regner vi</button></p>
-    <p><small>Fra Rema 1000 er hele webshoppens sortiment med. Fra de øvrige butikker kun ugens tilbud, og deres næringstal er estimater (~). Listen viser derfor ikke, hvilken butik der generelt er billigst.</small></p>
+    <div class="hero-tekst">
+      <h1>Hvad lægger du vægt på?</h1>
+      <p>Hvilket protein der passer til dig, afhænger af, hvad du går op i. Sammenlign <strong id="h-antal">–</strong> varer fra <strong id="h-butikker">–</strong> butikker på fire punkter, og bestem selv, hvor meget hvert punkt tæller.</p>
     </div>
-    <button class="etiket" id="etiket" hidden></button>
+    <div class="hylde">
+      <div class="linser" id="linser"></div>
+      <div class="svar"><div id="svar" aria-live="polite"></div><button class="link" id="vaegt-nulstil">Nulstil skyderne</button></div>
+    </div>
   </section>
 </div>
 
@@ -277,13 +321,13 @@ footer :focus-visible{outline-color:#fff}
       </div>
       <button class="chip" data-filter="tilbud" aria-pressed="false">Kun tilbud</button>
       <button class="chip" data-filter="forarb" aria-pressed="false">Skjul forarbejdet</button>
+      <button class="chip" data-filter="est" aria-pressed="false">Skjul estimater</button>
       <label class="sort"><span>Sortér</span>
         <select id="sort" aria-label="Sortering">
-          <option value="eff">Billigst pr. 100 g protein</option>
-          <option value="raa">Billigst (uden kvalitetsjustering)</option>
-          <option value="prot">Mest protein pr. 100 g</option>
-          <option value="andel">Mest protein pr. kalorie</option>
-          <option value="pris">Laveste pris</option>
+          <option value="valg">Dine valg</option>
+          <option value="eff">Pris, justeret for kvalitet</option>
+          <option value="prot">Protein pr. 100 g</option>
+          <option value="pris">Pakkens pris</option>
         </select>
       </label>
     </div>
@@ -293,12 +337,28 @@ footer :focus-visible{outline-color:#fff}
   <section class="liste" id="liste" aria-label="Resultater"></section>
   <div class="mere"><button class="btn" id="vis-flere" hidden>Vis flere</button></div>
   <p class="lavere" id="lavere"></p>
+
+  <section class="afsnit">
+    <h2>Eksempler</h2>
+    <p>Her tæller kun ét punkt ad gangen. Så kan du se, hvor forskelligt det falder ud. Vi viser højst én vare fra hver kategori. Står varer lige, kommer den med lavest proteinpris først.</p>
+    <div class="eks" id="eks"></div>
+  </section>
+
+  <section class="afsnit">
+    <h2>Tre ting, der flytter tallene</h2>
+    <div class="tre">
+      <div><h3>Vand</h3><p>Mælk er mest vand og har omkring 3,5 g protein pr. 100 g. Tørre linser har omkring 24 g, men suger vand, når de koges. Derfor sammenligner vi pr. 100 g protein og pr. 100 kcal, hvor vandet ikke tæller med.</p></div>
+      <div><h3>Proteinkvalitet</h3><p>PDCAAS går fra 0 til 1 og siger, hvor godt en vares protein dækker kroppens behov. En lav score er mindre vigtig, hvis du spiser varieret, for linser og korn supplerer hinanden. Scorerne er vores egne skøn ud fra varetypen.</p></div>
+      <div><h3>Estimater</h3><p>Tilbudsaviser oplyser ikke næringsindhold. Varer mærket «Estimat» har derfor typiske tal for den slags vare, og den rigtige vare kan ligge højere eller lavere. Du kan skjule dem over listen.</p></div>
+    </div>
+    <p style="margin-top:22px">Fra Rema 1000 er hele webshoppens sortiment med. Fra de øvrige butikker er det kun ugens tilbud. Listen viser derfor ikke, hvilken butik der generelt er billigst. <button class="link" data-modal="metode">Sådan regner vi</button></p>
+  </section>
 </main>
 
 <footer>
   <div class="wrap">
     <p><strong>Billig Protein</strong> opdateres automatisk hver morgen med priser fra Rema 1000 og tilbudsaviser fra eTilbudsavis.</p>
-    <p>Rangeringen er udelukkende beregnet (pris ÷ protein ÷ proteinkvalitet) — ingen butikker betaler for placering. Priser og næringsindhold er vejledende, og siden udgør ikke ernæringsrådgivning.</p>
+    <p>Rækkefølgen er beregnet ud fra de punkter, du vælger. Ingen butikker betaler for placering. Priser og næringsindhold er vejledende, og siden udgør ikke ernæringsrådgivning.</p>
     <div class="links">
       <button class="link" data-modal="metode">Sådan regner vi</button>
       <button class="link" data-modal="reference">Næringsreference</button>
@@ -322,26 +382,34 @@ footer :focus-visible{outline-color:#fff}
 
 <template id="tpl-metode">
   <h2>Sådan regner vi</h2>
-  <p>Tallet i højre side er <strong>prisen for 100 g protein, som kroppen kan udnytte</strong>. Jo lavere, jo mere protein får du for pengene.</p>
-  <h3>Regnestykket</h3>
-  <ol>
-    <li><strong>Protein i pakken</strong> = vægt × protein pr. 100 g. For varer med knogler (hel kylling, lår, vinger, spareribs) trækker vi knoglerne fra — typisk 25–40 % af vægten.</li>
-    <li><strong>Proteinkvalitet (PDCAAS)</strong> — en score fra 0 til 1, der angiver hvor godt kroppen kan udnytte proteinet. Æg, mælk og skyr har 1,00, kød ca. 0,9, bælgfrugter 0,5–0,7. Forarbejdede varer (nuggets, frikadeller, panerede varer) nedjusteres, fordi en del af indholdet er fyld. Scorerne er omtrentlige, og nedjusteringen er vores eget skøn.</li>
-    <li><strong>Pris ÷ udnytteligt protein × 100</strong> = kr pr. 100 g protein.</li>
-  </ol>
+  <p>Vi måler hver vare på fire punkter. Du bestemmer med skyderne, hvor meget hvert punkt skal tælle, og listen sorteres efter det.</p>
+  <h3>De fire punkter</h3>
+  <ul>
+    <li><strong>Pris:</strong> kroner for 100 g protein. Protein i pakken er vægt × protein pr. 100 g. For varer med knogler (hel kylling, lår, vinger, spareribs) trækker vi knoglerne fra, typisk 20–40 % af vægten.</li>
+    <li><strong>Kalorier:</strong> gram protein pr. 100 kcal.</li>
+    <li><strong>Proteinkvalitet:</strong> PDCAAS, en score fra 0 til 1 for, hvor godt kroppen kan bruge proteinet. Forarbejdede varer (nuggets, frikadeller, panerede varer) nedjusteres, fordi en del af indholdet er fyld. Scorerne er omtrentlige, og nedjusteringen er vores eget skøn.</li>
+    <li><strong>Klima:</strong> ca. kg CO₂e pr. 100 g protein. Tallet gælder hele kategorien, ikke den enkelte vare.</li>
+  </ul>
+  <h3>Sådan lægger vi dem sammen</h3>
+  <p>På hvert punkt får varen 0–100 point efter, hvor den ligger mellem den lave og den høje ende af alle varer. Skalaen følger forholdet mellem tallene, så små forskelle giver små udslag. Den mest yderlige procent af varerne i hver ende får 0 eller 100 på pris, kalorier og kvalitet. Så ganger vi med din vægt (0, 1, 2 eller 3) og tager gennemsnittet. Mangler et tal, får varen 50 point på det punkt.</p>
+  <p>Vi begynder med, at pris, kalorier og kvalitet tæller lige meget, og at klima er slået fra, fordi klimatallet er det groveste. Det er også et valg, så lav det om, hvis du ser anderledes på det.</p>
+  <h3>Klimatal pr. kategori</h3>
+  <div id="klima-tabel"></div>
+  <h3>Niveauer for proteinkvalitet</h3>
   <div class="levels">
     <div><span class="dots q3"><b></b><b></b><b></b></span> Høj kvalitet (PDCAAS 0,85–1,00) — kød, fisk, æg, mejeri, soja</div>
     <div><span class="dots q2"><b></b><b></b><b></b></span> God kvalitet (0,65–0,84) — fx kikærter, bønner, forarbejdet kød</div>
     <div><span class="dots q1"><b></b><b></b><b></b></span> Lav kvalitet (under 0,65) — fx linser og korn; kombinér gerne med andre kilder</div>
   </div>
   <h3>Hvilke varer er med?</h3>
-  <p>Kun varer med <strong>højt proteinindhold</strong> efter EU's definition: mindst 20 % af energien skal komme fra protein (forordning 1924/2006). For varer markeret med ~ bygger det på vores estimat, ikke på varens deklaration. Derfor er fx havregryn, pasta og brød ikke med som standard — de kan vises med knappen under listen.</p>
+  <p>Kun varer med <strong>højt proteinindhold</strong> efter EU's definition: mindst 20 % af energien skal komme fra protein (forordning 1924/2006). For varer mærket «Estimat» bygger det på vores estimat, ikke på varens deklaration. Derfor er fx havregryn, pasta og brød ikke med som standard — de kan vises med knappen under listen.</p>
   <h3>Hvor kommer data fra?</h3>
   <p><strong>Rema 1000:</strong> priser og næringsindhold fra varedeklarationen i Remas webshop.<br>
-  <strong>Øvrige butikker:</strong> ugens tilbud fra eTilbudsavis. Tilbudsaviser oplyser ikke næringsindhold, så det er estimeret ud fra varetypen (markeret med ~). Tjek altid emballagen.</p>
+  <strong>Øvrige butikker:</strong> ugens tilbud fra eTilbudsavis. Tilbudsaviser oplyser ikke næringsindhold, så det er estimeret ud fra varetypen (mærket «Estimat»). Tjek altid emballagen.<br>
+  <strong>Klima:</strong> CONCITO (2024): Den Store Klimadatabase, version 1.2. Omregningen til protein og kategorier er vores.</p>
   <p>Siden opdateres automatisk hver morgen. Udløbne tilbud fjernes. Nogle tilbudspriser kan kræve medlemskab eller butikkens app — det fremgår ikke af vores data.</p>
   <h3>Uafhængighed</h3>
-  <p>Ingen butikker betaler for at blive vist eller rangeret højere. Rækkefølgen er udelukkende beregnet.</p>
+  <p>Ingen butikker betaler for at blive vist eller rangeret højere. Rækkefølgen er beregnet ud fra dine valg.</p>
 </template>
 
 <template id="tpl-juridisk">
@@ -349,7 +417,7 @@ footer :focus-visible{outline-color:#fff}
   <h3>Priser og tilgængelighed</h3>
   <p>Priser hentes automatisk fra butikkernes webshops og tilbudsaviser og kan afvige fra prisen i din lokale butik. Varer kan være udsolgt. Billig Protein påtager sig intet ansvar for prisforskelle, fejl i tilbud eller manglende tilgængelighed.</p>
   <h3>Næringsindhold</h3>
-  <p>Næringsværdier er vejledende. Estimerede værdier (markeret med ~) er beregnet ud fra varetypen og kan afvige fra det faktiske indhold. Se altid varens emballage. PDCAAS er en metode fra FAO/WHO; scorerne her er vores egne omtrentlige skøn ud fra typiske værdier i litteraturen.</p>
+  <p>Næringsværdier er vejledende. Estimerede værdier (mærket «Estimat») er beregnet ud fra varetypen og kan afvige fra det faktiske indhold. Se altid varens emballage. PDCAAS er en metode fra FAO/WHO; scorerne her er vores egne omtrentlige skøn ud fra typiske værdier i litteraturen.</p>
   <h3>Ikke ernæringsrådgivning</h3>
   <p>Billig Protein er et prissammenligningsværktøj og udgør ikke ernærings- eller sundhedsrådgivning. En varieret kost anbefales. Kontakt en læge eller klinisk diætist ved særlige behov.</p>
   <h3>Dine oplysninger</h3>
@@ -441,8 +509,68 @@ footer :focus-visible{outline-color:#fff}
 
   ALLE.forEach(function (p) { p._s = norm(p.navn + " " + p.butik + " " + ((KAT[p.kat] || {}).navn || "")); });
 
+  // ── De fire hensyn ───────────────────────────────────────────────────────────
+  var KLIMA = DATA.klima || {};
+  var LINSER = [
+    { key: "pris", navn: "Pris", bestemt: "prisen", kol: "Pris", enhed: "kr / 100 g protein", lav: true,
+      maaler: "Hvad 100 g protein koster.", overser: "Hvor mange kalorier der følger med, og hvor god kvaliteten er.",
+      v: function (p) { return p.raa; }, vis: function (p) { return (p.est ? "~" : "") + etiketPris(p.raa); }, tekst: function (p) { return (p.est ? "ca. " : "") + krFast(p.raa) + " for 100 g protein"; } },
+    { key: "kcal", navn: "Kalorier", bestemt: "kalorierne", kol: "Kalorier", enhed: "g protein / 100 kcal", lav: false,
+      maaler: "Hvor meget protein du får for 100 kcal.", overser: "Prisen. Og at fedt og kulhydrat også kan være noget, du har brug for.",
+      v: function (p) { return p.kcal ? Math.min(25, p.prot / p.kcal * 100) : null; }, vis: function (p) { var v = this.v(p); return v == null ? "–" : (p.est ? "~" : "") + tal(v, 1) + " g"; },
+      tekst: function (p) { var v = this.v(p); return v == null ? "intet tal" : (p.est ? "ca. " : "") + tal(v, 1) + " g protein pr. 100 kcal"; } },
+    { key: "kval", navn: "Proteinkvalitet", bestemt: "proteinkvaliteten", kol: "Kvalitet", enhed: "PDCAAS, 0–1", lav: false,
+      maaler: "Hvor godt kroppen kan bruge proteinet (PDCAAS).", overser: "At fx linser og korn supplerer hinanden, når du spiser varieret.",
+      v: function (p) { return p.pdcaas; }, vis: function (p) { return tal(p.pdcaas, 2); }, tekst: function (p) { return "PDCAAS " + tal(p.pdcaas, 2); } },
+    { key: "klima", navn: "Klima", bestemt: "klimaet", kol: "Klima", enhed: "kg CO₂e / 100 g protein", lav: true,
+      maaler: "Cirka hvor meget CO₂e der følger med 100 g protein.", overser: "Forskelle mellem varer af samme slags. Tallet gælder hele kategorien.",
+      v: function (p) { return KLIMA[p.kat] ? KLIMA[p.kat].tal : null; }, vis: function (p) { var v = this.v(p); return v == null ? "–" : "ca. " + klimaTal(v); },
+      tekst: function (p) { var v = this.v(p); return v == null ? "intet tal for kategorien" : "ca. " + klimaTal(v) + " kg CO₂e pr. 100 g protein"; } }
+  ];
+  var LINSE = {};
+  var NIVEAU = ["Tæller ikke", "Lidt", "En del", "Meget"];
+  var START = { pris: 2, kcal: 2, kval: 2, klima: 0 };
+  function klimaTal(v) { return tal(v, v >= 10 ? 0 : 1); }
+
+  // 0–1 efter hvor varen ligger mellem den lave og den høje ende. Logaritmisk, så forskelle regnes som forhold.
+  LINSER.forEach(function (l) {
+    LINSE[l.key] = l;
+    var alle = ALLE.filter(function (p) { return aktiv(p) && p.hoj; }).map(function (p) { return l.v(p); })
+      .filter(function (v) { return v > 0; }).sort(function (a, b) { return a - b; });
+    l.sorteret = alle;
+    var kant = l.key === "klima" ? 0 : 0.01;
+    var lo = Math.log(alle[Math.floor(kant * (alle.length - 1))]), hi = Math.log(alle[Math.ceil((1 - kant) * (alle.length - 1))]);
+    l.score = function (p) {
+      var v = l.v(p);
+      if (!(v > 0) || !(hi > lo)) return null;
+      var x = Math.min(1, Math.max(0, (Math.log(v) - lo) / (hi - lo)));
+      return l.lav ? 1 - x : x;
+    };
+  });
+  ALLE.forEach(function (p) { p._l = {}; LINSER.forEach(function (l) { p._l[l.key] = l.score(p); }); });
+
+  function valgte() { return LINSER.filter(function (l) { return state.v[l.key] > 0; }); }
+  // Sortering efter ét hensyn bruger det rigtige tal, så yderpunkterne ikke står lige
+  function efterLinse(l) {
+    return function (a, b) {
+      var x = l.v(a), y = l.v(b);
+      if (x == null || y == null) return (x == null) - (y == null) || a.raa - b.raa;
+      return (l.lav ? x - y : y - x) || a.raa - b.raa;
+    };
+  }
+  function efterValg() {
+    var vl = valgte();
+    if (!vl.length) return function (a, b) { return a.navn.localeCompare(b.navn, "da"); };
+    if (vl.length === 1) return efterLinse(vl[0]);
+    var sum = vl.reduce(function (s, l) { return s + state.v[l.key]; }, 0);
+    ALLE.forEach(function (p) {
+      p._sum = vl.reduce(function (s, l) { var x = p._l[l.key]; return s + state.v[l.key] * (x == null ? 0.5 : x); }, 0) / sum;
+    });
+    return function (a, b) { return b._sum - a._sum || a.raa - b.raa; };
+  }
+
   // ── Tilstand ──────────────────────────────────────────────────────────────────
-  var state = { kat: "alle", q: "", butikker: [], tilbud: false, forarb: false, lavere: false, sort: "eff", vis: 50 };
+  var state = { kat: "alle", q: "", butikker: [], tilbud: false, forarb: false, est: false, lavere: false, sort: "valg", v: Object.assign({}, START), vis: 50 };
 
   function laesHash() {
     var h = new URLSearchParams(location.hash.slice(1));
@@ -452,7 +580,14 @@ footer :focus-visible{outline-color:#fff}
     state.tilbud = h.get("t") === "1";
     state.forarb = h.get("f") === "1";
     state.lavere = h.get("l") === "1";
-    if (h.get("s")) state.sort = h.get("s");
+    state.est = h.get("e") === "1";
+    var w = h.get("v") || "";
+    if (/^[0-3]{4}$/.test(w)) LINSER.forEach(function (l, i) { state.v[l.key] = +w[i]; });
+    var s = h.get("s");
+    if (SORT[s]) state.sort = s;
+    // Gamle links: disse sorteringer er blevet til hensyn
+    if (s === "raa") kun("pris");
+    if (s === "andel") kun("kcal");
   }
   function skrivHash() {
     var h = new URLSearchParams();
@@ -462,7 +597,10 @@ footer :focus-visible{outline-color:#fff}
     if (state.tilbud) h.set("t", "1");
     if (state.forarb) h.set("f", "1");
     if (state.lavere) h.set("l", "1");
-    if (state.sort !== "eff") h.set("s", state.sort);
+    if (state.est) h.set("e", "1");
+    var w = LINSER.map(function (l) { return state.v[l.key]; }).join("");
+    if (w !== LINSER.map(function (l) { return START[l.key]; }).join("")) h.set("v", w);
+    if (state.sort !== "valg") h.set("s", state.sort);
     var s = h.toString();
     history.replaceState(null, "", s ? "#" + s : location.pathname + location.search);
   }
@@ -474,6 +612,7 @@ footer :focus-visible{outline-color:#fff}
     if (state.butikker.length && state.butikker.indexOf(p.butik) < 0) return false;
     if (state.tilbud && !p.slut) return false;
     if (state.forarb && p.forarb) return false;
+    if (state.est && p.est) return false;
     if (state.q) {
       var ord = norm(state.q).split(/\s+/);
       for (var i = 0; i < ord.length; i++) if (ord[i] && p._s.indexOf(ord[i]) < 0) return false;
@@ -482,11 +621,11 @@ footer :focus-visible{outline-color:#fff}
   }
   var SORT = {
     eff: function (a, b) { return a.eff - b.eff; },
-    raa: function (a, b) { return a.raa - b.raa; },
     prot: function (a, b) { return b.prot - a.prot || a.eff - b.eff; },
-    andel: function (a, b) { return (b.andel || 0) - (a.andel || 0) || a.eff - b.eff; },
     pris: function (a, b) { return a.pris - b.pris; }
   };
+
+  function kun(key) { LINSER.forEach(function (l) { state.v[l.key] = l.key === key ? 3 : 0; }); state.sort = "valg"; }
 
   // ── Rendering ─────────────────────────────────────────────────────────────────
   var $ = function (id) { return document.getElementById(id); };
@@ -494,49 +633,109 @@ footer :focus-visible{outline-color:#fff}
   function renderKats(base) {
     var stats = {};
     base.forEach(function (p) {
-      var s = stats[p.kat] || (stats[p.kat] = { n: 0, min: Infinity });
-      s.n++; if (p.eff < s.min) s.min = p.eff;
+      stats[p.kat] = (stats[p.kat] || 0) + 1;
     });
-    var alleMin = base.reduce(function (m, p) { return Math.min(m, p.eff); }, Infinity);
-    var html = katKnap("alle", "Alle varer", base.length, alleMin);
+    var html = katKnap("alle", "Alle varer", base.length);
     KATS.forEach(function (k) {
       var s = stats[k.key];
       if (!s && k.key === "andet") return;
-      html += katKnap(k.key, k.navn, s ? s.n : 0, s ? s.min : null);
+      html += katKnap(k.key, k.navn, s || 0);
     });
     $("cats").innerHTML = html;
   }
-  function katKnap(key, navn, n, min) {
+  function katKnap(key, navn, n) {
     var on = state.kat === key;
     return '<button class="cat" data-kat="' + key + '" aria-pressed="' + on + '"' + (n || on ? "" : " disabled") + ">" +
       svg(key) + '<span class="nv">' + esc(navn) + "</span>" +
-      '<span class="sm">' + n + (n === 1 ? " vare" : " varer") + (min != null && isFinite(min) ? "<br>fra " + kr(min) : "") + "</span></button>";
+      '<span class="sm">' + n + (n === 1 ? " vare" : " varer") + "</span></button>";
   }
 
-  function rowHtml(p, i) {
-    var best = i === 0 && state.sort === "eff" ? '<span class="tag best">Billigst</span>' : "";
-    return '<article class="row" tabindex="0" data-id="' + esc(p.id) + '">' +
-      '<div class="rank">' + (i + 1) + "</div>" + thumb(p) +
+  // Skyderne tegnes én gang; bagefter opdateres kun tekst og værdier, så man kan trække uden afbrydelser
+  function tegnLinser() {
+    $("linser").innerHTML = LINSER.map(function (l) {
+      return '<div class="linse" data-linse="' + l.key + '"><div class="linse-top"><label for="v-' + l.key + '">' + l.navn + '</label><output for="v-' + l.key + '"></output></div>' +
+        '<input type="range" min="0" max="3" step="1" id="v-' + l.key + '" data-vaegt="' + l.key + '">' +
+        "<p>" + l.maaler + '</p><p class="overser">Siger ikke: ' + l.overser.charAt(0).toLowerCase() + l.overser.slice(1) + "</p>" +
+        '<button class="link" data-kun="' + l.key + '">Se kun på ' + l.bestemt + "</button></div>";
+    }).join("");
+  }
+  function opdaterLinser() {
+    LINSER.forEach(function (l) {
+      var n = state.v[l.key], i = $("v-" + l.key), boks = i.closest(".linse");
+      if (+i.value !== n) i.value = n;
+      i.setAttribute("aria-valuetext", NIVEAU[n]);
+      boks.querySelector("output").textContent = NIVEAU[n];
+      boks.classList.toggle("fra", n === 0);
+    });
+  }
+  function og(a) { return a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " og " + a[a.length - 1]; }
+  function stort(t) { return t.charAt(0).toUpperCase() + t.slice(1); }
+  function vareLink(p) { return '<button class="link" data-id="' + esc(p.id) + '">' + esc(p.navn) + "</button> (" + esc(p.butik) + (p.est ? ", estimat" : "") + ")"; }
+
+  function opdaterSvar(liste) {
+    var vl = valgte(), t;
+    if (state.sort !== "valg") {
+      t = "Listen er sorteret efter <strong>" + $("sort").selectedOptions[0].textContent.toLowerCase() + "</strong>. Flyt en skyder for at sortere efter dine valg igen.";
+    } else if (!vl.length) {
+      t = "Ingen af punkterne tæller lige nu, så varerne står i alfabetisk rækkefølge.";
+    } else if (vl.length === 1) {
+      t = "Kun <strong>" + vl[0].bestemt + "</strong> tæller. Listen tager derfor ikke højde for " + og(LINSER.filter(function (l) { return l !== vl[0]; }).map(function (l) { return l.bestemt; })) + ".";
+    } else {
+      var trin = [3, 2, 1].map(function (n) { return vl.filter(function (l) { return state.v[l.key] === n; }).map(function (l) { return l.bestemt; }); }).filter(function (g) { return g.length; });
+      t = trin.length === 1
+        ? stort(og(trin[0])) + " tæller lige meget. En vare kommer højt op, hvis den ligger pænt på det hele, også selv om andre klarer sig bedre på hvert enkelt punkt."
+        : stort(og(trin[0])) + " tæller mest, derefter " + trin.slice(1).map(og).join(" og til sidst ") + ". En vare kan ligge højt, selv om den er svagere på det, der tæller mindst.";
+    }
+    var hvis = "";
+    if (liste.length > 1) {
+      var par = vl.concat(LINSER.filter(function (l) { return vl.indexOf(l) < 0; })).slice(0, 2);
+      var nu = liste.filter(function (p) { return !(p.start && p.start > DAG); });
+      if (nu.length > 1) {
+        var a = nu.slice().sort(efterLinse(par[0]))[0], b = nu.slice().sort(efterLinse(par[1]))[0];
+        hvis = a === b
+          ? "Hvis du kun går op i " + par[0].bestemt + " eller " + par[1].bestemt + ", peger begge dele på " + vareLink(a) + " i det udsnit, du ser nu."
+          : "Hvis du mest går op i " + par[0].bestemt + ", er " + vareLink(a) + " værd at se på. Hvis det er " + par[1].bestemt + ", passer " + vareLink(b) + " bedre.";
+      }
+    }
+    $("svar").innerHTML = "<p>" + t + "</p>" + (hvis ? "<p>" + hvis + "</p>" : "");
+  }
+
+  function bar(x) { return '<span class="bar">' + (x == null ? "" : '<i style="width:' + Math.max(3, Math.round(x * 100)) + '%"></i>') + "</span>"; }
+  function estTag(p) { return p.est ? '<span class="tag est" title="Næringsindholdet er et skøn ud fra varetypen">Estimat</span>' : ""; }
+
+  function rowHtml(p) {
+    return '<article class="row" tabindex="0" data-id="' + esc(p.id) + '">' + thumb(p) +
       '<div class="main"><div class="navn">' + esc(p.navn) + "</div>" +
-        '<div class="meta">' + butikTag(p.butik) + "<span>" + vaegtTxt(p) + "</span>" + tilbudTag(p) + best + "</div>" +
-        '<div class="sub"><span>' + krFast(p.pris) + "</span><span>" + (p.est ? "~" : "") + tal(p.prot, 1) + " g protein/100 g</span>" + dots(p.pdcaas) + "</div>" +
+        '<div class="meta">' + butikTag(p.butik) + "<span>" + krFast(p.pris) + " for " + vaegtTxt(p) + "</span>" + tilbudTag(p) + estTag(p) + "</div>" +
       "</div>" +
-      '<div class="cell">' + krFast(p.pris) + "</div>" +
-      '<div class="cell"' + (p.est ? ' title="Estimeret ud fra varetypen"' : "") + ">" + (p.est ? "~" : "") + tal(p.prot, 1) + " g<small> /100 g</small></div>" +
-      '<div class="cell">' + dots(p.pdcaas) + "</div>" +
-      '<div class="vaerdi">' + etiketPris(state.sort === "raa" ? p.raa : p.eff) + "<small>pr. 100 g protein</small></div>" +
-      "</article>";
+      '<div class="fire">' + LINSER.map(function (l) {
+        var just = l.key === "pris" && state.sort === "eff";
+        return '<div class="maal' + (state.v[l.key] || just ? "" : " fra") + '"><span class="lab">' + l.kol + '</span><span class="v">' + (just ? (p.est ? "~" : "") + etiketPris(p.eff) : l.vis(p)) + "</span>" + bar(p._l[l.key]) + "</div>";
+      }).join("") + "</div></article>";
+  }
+
+  function renderEksempler() {
+    var alle = ALLE.filter(function (p) { return aktiv(p) && p.hoj && !(p.start && p.start > DAG); });
+    $("eks").innerHTML = LINSER.map(function (l) {
+      var set = {}, ud = [];
+      alle.slice().sort(efterLinse(l)).some(function (p) { if (!set[p.kat]) { set[p.kat] = 1; ud.push(p); } return ud.length === 3; });
+      return "<div><h3>Kun " + l.bestemt + "</h3><ul>" + ud.map(function (p) {
+        return '<li><button data-id="' + esc(p.id) + '"><b>' + esc(p.navn) + "</b><span>" + esc(p.butik) + ", " + l.tekst(p) + (p.est ? " (estimat)" : "") + "</span></button></li>";
+      }).join("") + "</ul></div>";
+    }).join("");
   }
 
   var sidsteListe = [];
   function render() {
     var base = ALLE.filter(function (p) { return matcher(p, false, true); });
     renderKats(base);
-    var liste = base.filter(function (p) { return state.kat === "alle" || p.kat === state.kat; }).sort(SORT[state.sort] || SORT.eff);
+    var liste = base.filter(function (p) { return state.kat === "alle" || p.kat === state.kat; }).sort(state.sort === "valg" ? efterValg() : SORT[state.sort]);
     sidsteListe = liste;
 
-    var head = '<div class="head" aria-hidden="true"><span>#</span><span></span><span>Vare</span><span class="r">Pris</span><span class="r">Protein</span><span class="r">Kvalitet</span><span class="r">' +
-      (state.sort === "raa" ? "Kr pr. 100 g protein" : "Kr pr. 100 g protein*") + "</span></div>";
+    var head = '<div class="head" aria-hidden="true"><span></span><span>Vare</span><span class="fire">' + LINSER.map(function (l) {
+      var just = l.key === "pris" && state.sort === "eff";
+      return '<span class="' + (state.v[l.key] || just ? "" : "fra") + '"><strong>' + l.kol + "</strong><br>" + (just ? "justeret for kvalitet" : l.enhed) + "</span>";
+    }).join("") + "</span></div>";
     if (!liste.length) {
       $("liste").innerHTML = '<div class="tom"><p>Ingen varer matcher dine filtre.</p><button class="btn" id="nulstil">Nulstil filtre</button></div>';
     } else {
@@ -545,9 +744,9 @@ footer :focus-visible{outline-color:#fff}
     $("vis-flere").hidden = liste.length <= state.vis;
     $("vis-flere").textContent = "Vis flere (" + (liste.length - state.vis) + " tilbage)";
 
-    var filtre = state.q || state.butikker.length || state.tilbud || state.forarb || state.kat !== "alle";
+    var filtre = state.q || state.butikker.length || state.tilbud || state.forarb || state.est || state.kat !== "alle";
     $("info").innerHTML = "<span>" + liste.length + (liste.length === 1 ? " vare" : " varer") +
-      (state.sort === "raa" ? "" : ", *justeret for proteinkvalitet") + "</span>" +
+      ". Længere streg betyder, at varen ligger bedre på det punkt.</span>" +
       (filtre ? '<button class="link" id="nulstil2">Nulstil filtre</button>' : "");
 
     var lavere = ALLE.filter(function (p) { return !p.hoj && matcher(p, true, false); }).length;
@@ -559,6 +758,9 @@ footer :focus-visible{outline-color:#fff}
     $("butik-btn").innerHTML = state.butikker.length
       ? (state.butikker.length === 1 ? esc(state.butikker[0]) : "Butikker") + ' <span class="cnt">' + state.butikker.length + "</span>" + svg("pil")
       : "Alle butikker" + svg("pil");
+    $("sort").value = state.sort;
+    opdaterLinser();
+    opdaterSvar(liste);
     skrivHash();
   }
 
@@ -580,12 +782,22 @@ footer :focus-visible{outline-color:#fff}
     var efterBen = protPakke * spis;
     var optag = efterBen * p.pdcaas;
     var k = kval(p.pdcaas);
-    var maaltid = p.eff * 0.3;
+    var maaltid = p.raa * 0.3;
 
     var trin = "<li><span>Protein i hele pakken</span><span>" + tal(protPakke, 0) + " g</span></li>";
     if (p.spiselig) trin += "<li><span>Når knoglerne er trukket fra</span><span>" + tal(efterBen, 0) + " g</span></li>";
-    trin += "<li><span>Så meget kan din krop bruge (" + Math.round(p.pdcaas * 100) + " %)</span><span>" + tal(optag, 0) + " g</span></li>";
-    trin += "<li><span>" + krFast(p.pris) + " for " + tal(optag, 0) + " g. 100 g koster altså</span><span>" + krFast(p.eff) + "</span></li>";
+    trin += "<li><span>" + krFast(p.pris) + " for " + tal(efterBen, 0) + " g. 100 g koster altså</span><span>" + krFast(p.raa) + "</span></li>";
+    if (p.pdcaas < 1) trin += "<li><span>Hvis du kun tæller det, din krop kan bruge (" + Math.round(p.pdcaas * 100) + " %)</span><span>" + krFast(p.eff) + "</span></li>";
+    var stilling = LINSER.map(function (l) {
+      var x = l.v(p), n = l.sorteret.length, t;
+      if (x == null) t = "Tæller som midt i feltet.";
+      else if (l.key === "klima") t = "Typisk tal for " + esc((KAT[p.kat] || {}).navn.toLowerCase()) + ", ikke for netop denne vare.";
+      else {
+        var svagere = l.sorteret.filter(function (y) { return l.lav ? y > x : y < x; }).length;
+        t = (l.key === "pris" ? "Billigere end " : l.key === "kcal" ? "Mere protein for kalorierne end " : "Højere score end ") + Math.min(99, Math.round(svagere / n * 100)) + " % af varerne.";
+      }
+      return '<li><div class="l"><span>' + l.navn + "</span><b>" + l.tekst(p) + "</b></div>" + bar(p._l[l.key]) + "<small>" + t + "</small></li>";
+    }).join("");
 
     var noter = "";
     if (p.vaegt_max) noter += '<div class="note var"><strong>Variabel pakkevægt.</strong> Tilbuddet gælder ' + vaegtTxt(p) + ". Vi regner med den mindste vægt, så du kan få mere for pengene i praksis.</div>";
@@ -603,13 +815,14 @@ footer :focus-visible{outline-color:#fff}
     $("sheet-body").innerHTML = img +
       '<div class="s-body">' + butikTag(p.butik) +
       "<h2>" + esc(p.navn) + "</h2>" + tilbud +
-      '<div class="s-pris"><strong>' + krFast(p.pris) + "</strong><span>" + vaegtTxt(p) + ", " + enhedTxt(p) + "</span></div>" +
-      '<div class="result"><div class="big">' + etiketPris(p.eff) + "<small>kr for 100 g protein,<br>som din krop kan bruge</small></div>" +
+      '<div class="s-pris"><strong>' + krFast(p.pris) + "</strong><span>" + vaegtTxt(p) + ", " + enhedTxt(p) + "</span>" + estTag(p) + "</div>" +
+      '<div class="result"><div class="big">' + etiketPris(p.raa) + "<small>kr for<br>100 g protein</small></div>" +
         '<ul class="steps">' + trin + "</ul>" +
         '<div class="maaltid">Et måltid med 30 g protein koster ca. <strong>' + krFast(maaltid) + "</strong>.</div></div>" +
       noter +
+      '<div class="s-sec">De fire punkter</div><ul class="stilling">' + stilling + "</ul>" +
       '<div class="s-sec">Næringsindhold pr. 100 g</div>' +
-      '<div class="grid"><div><div class="l">Protein</div><div class="v" style="color:var(--good)">' + g(p.prot) + "</div></div>" +
+      '<div class="grid"><div><div class="l">Protein</div><div class="v">' + g(p.prot) + "</div></div>" +
         '<div><div class="l">Energi</div><div class="v">' + (p.kcal ? (p.est ? "~" : "") + tal(p.kcal, 0) + " kcal" : "–") + "</div></div>" +
         (p.fedt == null && p.kulh == null ? "" :
           '<div><div class="l">Fedt</div><div class="v">' + g(p.fedt) + "</div></div>" +
@@ -644,6 +857,10 @@ footer :focus-visible{outline-color:#fff}
   function aabnModal(navn) {
     var html = navn === "reference" ? referenceHtml() : ($("tpl-" + navn) || {}).innerHTML || "";
     $("modal-body").innerHTML = html;
+    if (navn === "metode") $("klima-tabel").innerHTML = '<table class="ref"><thead><tr><th>Kategori</th><th>Kg CO₂e pr. 100 g protein</th><th>Spredning</th></tr></thead><tbody>' + KATS.map(function (k) {
+      var x = KLIMA[k.key];
+      return "<tr><td>" + esc(k.navn) + "</td><td><strong>" + (x ? "ca. " + klimaTal(x.tal) : "–") + "</strong></td><td>" + (x ? x.min === x.max ? "kun ét tal" : klimaTal(x.min) + "–" + klimaTal(x.max) : "for blandet") + "</td></tr>";
+    }).join("") + "</tbody></table><p>Tallet er midterværdien af en håndfuld almindelige varer i hver kategori. Spredningen viser laveste og højeste. Vildt hører til samme kategori som okse, men ligger meget lavere i databasen.</p>";
     $("modal").classList.add("open");
     $("modal-bg").classList.add("open");
     $("modal").scrollTop = 0;
@@ -651,7 +868,7 @@ footer :focus-visible{outline-color:#fff}
   function lukModal() { $("modal").classList.remove("open"); $("modal-bg").classList.remove("open"); }
 
   // ── Hændelser ───────────────────────────────────────────────────────────────────
-  function nulstil() { state.kat = "alle"; state.q = ""; state.butikker = []; state.tilbud = false; state.forarb = false; state.vis = 50; $("sog").value = ""; render(); }
+  function nulstil() { state.kat = "alle"; state.q = ""; state.butikker = []; state.tilbud = false; state.forarb = false; state.est = false; state.vis = 50; $("sog").value = ""; render(); }
 
   // Billeder der ikke kan hentes, erstattes af varens ikon ("error" bobler ikke, derfor capture)
   document.addEventListener("error", function (e) {
@@ -668,6 +885,9 @@ footer :focus-visible{outline-color:#fff}
     if (kat && !kat.disabled) { state.kat = state.kat === kat.dataset.kat && kat.dataset.kat !== "alle" ? "alle" : kat.dataset.kat; state.vis = 50; render(); return; }
     var f = t.closest("[data-filter]");
     if (f) { state[f.dataset.filter] = !state[f.dataset.filter]; state.vis = 50; render(); return; }
+    var k1 = t.closest("[data-kun]");
+    if (k1) { kun(k1.dataset.kun); state.vis = 50; render(); return; }
+    if (t.id === "vaegt-nulstil") { state.v = Object.assign({}, START); state.sort = "valg"; state.vis = 50; render(); return; }
     var m = t.closest("[data-modal]");
     if (m) { aabnModal(m.dataset.modal); return; }
     if (t.closest("[data-luk]")) { if (t.closest("#modal")) lukModal(); else lukVare(); return; }
@@ -684,7 +904,7 @@ footer :focus-visible{outline-color:#fff}
     if (t.id === "butik-ryd") { state.butikker = []; renderButikPanel(); render(); return; }
     if (t.id === "butik-luk") { $("butik-dd").classList.remove("open"); return; }
     if (!t.closest("#butik-dd")) $("butik-dd").classList.remove("open");
-    var row = t.closest(".row, .etiket");
+    var row = t.closest("[data-id]");
     if (row) aabnVare(row.dataset.id);
   });
   $("butik-panel").addEventListener("change", function (e) {
@@ -692,6 +912,11 @@ footer :focus-visible{outline-color:#fff}
     if (e.target.checked && i < 0) state.butikker.push(v);
     if (!e.target.checked && i >= 0) state.butikker.splice(i, 1);
     state.vis = 50; render();
+  });
+  $("linser").addEventListener("input", function (e) {
+    var k = e.target.dataset.vaegt;
+    if (!k) return;
+    state.v[k] = +e.target.value; state.sort = "valg"; state.vis = 50; render();
   });
   var tmr;
   $("sog").addEventListener("input", function (e) { clearTimeout(tmr); tmr = setTimeout(function () { state.q = e.target.value; state.vis = 50; render(); }, 120); });
@@ -708,14 +933,6 @@ footer :focus-visible{outline-color:#fff}
     var butikker = {}; hoj.forEach(function (p) { butikker[p.butik] = 1; });
     $("h-antal").textContent = hoj.length.toLocaleString("da-DK");
     $("h-butikker").textContent = Object.keys(butikker).length;
-    var top = ALLE.filter(function (p) { return aktiv(p) && p.hoj && !(p.start && p.start > DAG); }).sort(SORT.eff)[0];
-    if (top) {
-      $("etiket").dataset.id = top.id;
-      $("etiket").innerHTML = thumb(top) + '<span><span class="over">Billigst lige nu</span><span class="vare" style="display:block">' + esc(top.navn) +
-        '</span><span class="hos">' + butikTag(top.butik) + "<span>" + vaegtTxt(top) + " til " + krFast(top.pris) + "</span></span></span>" +
-        '<span class="bund"><span>100 g protein<br>koster</span>' + etiketPris(top.eff) + "</span>";
-      $("etiket").hidden = false;
-    }
     if (meta.repo) { $("repo-link").href = meta.repo; $("repo-link").hidden = false; }
     if (meta.genereret) {
       var g = new Date(meta.genereret), nu = new Date();
@@ -726,9 +943,10 @@ footer :focus-visible{outline-color:#fff}
       if (dage > 2) $("fresh").classList.add("stale");
     }
   })();
+  tegnLinser();
   laesHash();
+  renderEksempler();
   $("sog").value = state.q;
-  $("sort").value = state.sort;
   render();
 })();
 </script>
