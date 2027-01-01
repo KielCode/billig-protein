@@ -1,28 +1,27 @@
 {
-  "tidspunkt": "2026-12-31T12:16:32+00:00",
+  "tidspunkt": "2027-01-01T12:46:05+00:00",
   "kilder": {
     "rema": {
       "ok": true,
-      "antal": 2465,
-      "sekunder": 20
+      "antal": 2467,
+      "sekunder": 16
     },
     "etilbudsavis": {
       "ok": true,
-      "antal": 645,
-      "sekunder": 29
+      "antal": 376,
+      "sekunder": 21
     }
   },
   "side": {
-    "ind": 2870,
+    "ind": 2604,
     "udloebet": 0,
     "ikke_butik": 0,
-    "udelukket": 1033,
-    "lavt_protein": 437,
+    "udelukket": 1034,
+    "lavt_protein": 436,
     "datafejl": 0,
-    "dubletter": 47,
-    "ud": 1353,
+    "dubletter": 32,
+    "ud": 1102,
     "butikker": [
-      "ABC Lavpris",
       "Bilka",
       "Brugsen",
       "Coop 365",
@@ -30,7 +29,6 @@
       "LET-KØB",
       "Lidl",
       "Løvbjerg",
-      "MENY",
       "Min Købmand",
       "Netto",
       "Rema 1000",
